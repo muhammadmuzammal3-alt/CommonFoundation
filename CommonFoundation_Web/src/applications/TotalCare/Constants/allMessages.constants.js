@@ -1,0 +1,4 @@
+export const allMessagesConstants = {
+  COMPONENT_NAME: "ALL_MESSAGES",
+  MESSAGES_ALL_COMMENTS: "MESSAGES_ALL_COMMENTS",
+};

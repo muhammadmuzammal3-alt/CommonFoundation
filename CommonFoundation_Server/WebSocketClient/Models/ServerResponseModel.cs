@@ -1,0 +1,35 @@
+﻿using System.Collections.Generic;
+
+namespace TMA.Simulated.Models
+{
+    /// <summary>
+    /// The response class.
+    /// </summary>
+    public class ServerResponseModel
+    {
+        /// <summary>
+        /// The request status.
+        /// </summary>
+        public enum RequestStatus { Success = 0, Error = 1 }
+
+        /// <summary>
+        /// Gets or sets the status.
+        /// </summary>
+        public RequestStatus Status { get; set; } = RequestStatus.Success;
+
+        /// <summary>
+        /// Gets or sets the payload.
+        /// </summary>
+        public Dictionary<string, object> Payload { get; set; }
+
+        /// <summary>
+        /// Gets or sets the message.
+        /// </summary>
+        public string Message { get; set; }
+
+        /// <summary>
+        /// Gets or sets the errors.
+        /// </summary>
+        public object Errors { get; set; }
+    }
+}

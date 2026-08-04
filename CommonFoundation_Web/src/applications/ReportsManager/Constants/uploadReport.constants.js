@@ -1,0 +1,6 @@
+export const uploadReportConstants = {
+    COMPONENT_NAME: "UPLOAD_REPORT",
+    ALL_DATA_SOURCE: "ALL_DATA_SOURCE",
+    ALL_REPORTS_TYPE:"ALL_REPORTS_TYPE",
+    MODAL_DATA:"MODAL_DATA"
+};

@@ -1,0 +1,2049 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.TransactionServer.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.TransactionServer.Api.Constants.OrderStatus">
+            <summary>
+            Order status constants
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.NotProcessed">
+            <summary>
+            0
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.InProcess">
+            <summary>
+            1
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.CanceledByUser">
+            <summary>
+            2
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.CanceledByTimeout">
+            <summary>
+            3
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.WaitForDelivery">
+            <summary>
+            4
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.Completed">
+            <summary>
+            5
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.Refused">
+            <summary>
+            6
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.Unknown">
+            <summary>
+            6
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Constants.OrderStatus.orderStatuses">
+            <summary>
+            Dictionary of Order status
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.BranchesController">
+            <summary>
+            The branches controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.BranchesController.#ctor(CF.TransactionServer.Api.Services.Branches.IBranchesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.BranchesController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.BranchesController.Branches">
+            <summary>
+            Get Branches list.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController">
+            <summary>
+            The Transactions report controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController.#ctor(CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.ICardPaymentTransactionsReportService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController.Get(CF.TransactionServer.Api.Models.CardPaymentModel)">
+            <summary>
+            Get Daily card Payment Transactions Report Data.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController.GetCards">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.DailyDispensedPiecesPerDenominationReportController">
+            <summary>
+            The Daily Dispensed Pieces Per Denomination Report controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.DailyDispensedPiecesPerDenominationReportController.#ctor(CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.IDailyDispensedPiecesPerDenominationReportService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.DailyDispensedPiecesPerDenominationReportController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.DailyDispensedPiecesPerDenominationReportController.Get(CF.TransactionServer.Api.Models.DailyDispensedModel)">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.DailyRequestedTransactionsReportController">
+            <summary>
+            The Daily Requested Transactions Report controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.DailyRequestedTransactionsReportController.#ctor(CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.IDailyRequestedTransactionsReportService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.CardPaymentTransactionsReportController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.DailyRequestedTransactionsReportController.Get(CF.TransactionServer.Api.Models.DailyRequestedTransactionsModel)">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.DailyRequestedTransactionsReportController.GetOrderStatus">
+            <summary>
+            GetOrderStatus
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.OrdersController">
+            <summary>
+            The products controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.OrdersController.#ctor(CF.TransactionServer.Api.Services.Orders.IOrderServices)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.OrdersController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.OrdersController.Post(TestPlugin.PickUP.OrderExtModel)">
+            <summary>
+            Post the order.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.ProductsController">
+            <summary>
+            The products controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.ProductsController.#ctor(CF.TransactionServer.Api.Services.Products.IProductsService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.ProductsController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.ProductsController.Products">
+            <summary>
+            Get Products list.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.TransactionDetailsController">
+            <summary>
+            The transaction details controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionDetailsController.#ctor(CF.TransactionServer.Api.Services.DetailedTransaction.ITransactionDetailsService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.TransactionDetailsController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionDetailsController.GetTransactions(CF.TransactionServer.Api.Models.TransactionDetailsSearchModel)">
+            <summary>
+            Gets the transactions.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.TransactionsController">
+            <summary>
+            The User Types Controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.#ctor(CF.TransactionServer.Api.Services.Transactions.ITransactionsService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.TransactionsController"/> class.
+            </summary>
+            <param name="transactionsService">The transactions service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.Get(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the transaction details.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.GetAll">
+            <summary>
+            Gets the all.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.GetTransactions(CF.TransactionServer.Api.Models.TransactionSearchModel)">
+            <summary>
+            Gets the result without pagination.
+            </summary>
+            <param name="model">The transaction search model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.RePost(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            Reposts the transactions.
+            </summary>
+            <param name="listOfIDs">The list of ids. (which is alse list of serial numbers)</param>
+            <returns>An IActionResult.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsController.ManuallyClose(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            Reposts the transactions.
+            </summary>
+            <param name="listOfIDs">The list of ids. (which is alse list of serial numbers)</param>
+            <returns>An IActionResult.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController">
+            <summary>
+            The Transactions report controller.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.#ctor(CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController"/> class.
+            </summary>
+            <param name="service">The service.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.Get(CF.TransactionServer.Api.Models.TransactionsReportModel)">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetSPCode">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetLocCode">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetPrepaidTrasaction">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetPaymentTrasaction">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetCashTrasaction">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Controllers.v1.TransactionsReportController.GetCardTrasaction">
+            <summary>
+            Get Transactions Report Data.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Enums.TransactionStatusEnum">
+            <summary>
+            The transaction status enum.
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Enums.TransactionStatusEnum.HostQRepostStatusId">
+            <summary>
+            HostQ table repost status id.
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Enums.TransactionStatusEnum.TlfRepostStatusId">
+            <summary>
+            Tlf table repost status id.
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Enums.TransactionStatusEnum.SuspectId">
+            <summary>
+            Suspect transactions.
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Enums.TransactionStatusEnum.ManuallyClosedId">
+            <summary>
+            Manually closed transactions.
+            </summary>
+        </member>
+        <member name="F:CF.TransactionServer.Api.Enums.TransactionStatusEnum.HostQManuallyCloseStatusId">
+            <summary>
+            HostQ table manually close status id.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Helpers.CardPaymentTransactionsReportRowBuilder">
+            <summary>
+            CardPaymentTransactionsReportRowBuilder
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Helpers.CardPaymentTransactionsReportRowBuilder.Rows">
+            <summary>
+            Rows
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.CardPaymentTransactionsReportRowBuilder.#ctor">
+            <summary>
+            TransactionsReportRowsBuilder
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Helpers.DailyDispensedPiecesPerDenominationReportRowBuilder">
+            <summary>
+            CardPaymentTransactionsReportRowBuilder
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Helpers.DailyDispensedPiecesPerDenominationReportRowBuilder.Rows">
+            <summary>
+            Rows
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.DailyDispensedPiecesPerDenominationReportRowBuilder.#ctor">
+            <summary>
+            TransactionsReportRowsBuilder
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Helpers.DailyRequestedTransactionsReportRowBuilder">
+            <summary>
+            DailyRequestedTransactionsReportRowBuilder
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Helpers.DailyRequestedTransactionsReportRowBuilder.Rows">
+            <summary>
+            Rows
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.DailyRequestedTransactionsReportRowBuilder.#ctor">
+            <summary>
+            TransactionsReportRowsBuilder
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Helpers.ModelHelper">
+            <summary>
+            The date time helper.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.ConvertToDateString(System.String)">
+            <summary>
+            Converts the date to string.
+            </summary>
+            <param name="date">The date.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.ConvertToTimeString(System.String)">
+            <summary>
+            Converts the time to string.
+            </summary>
+            <param name="time">The time.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.ConvertToDateTimeString(System.String,System.String)">
+            <summary>
+            Converts the date and time to date time string.
+            </summary>
+            <param name="date">The date.</param>
+            <param name="time">The time.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.ConvertToAmountFormat(System.Nullable{System.Decimal})">
+            <summary>
+            Converts the to amount format.
+            </summary>
+            <param name="amount">The amount.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.GetMsgStatusString(System.Nullable{System.Byte})">
+            <summary>
+            Gets the msg status string.
+            </summary>
+            <param name="msgStatus">The msg status.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.ToCurrencyFormat(System.Decimal)">
+            <summary>
+            Converts an amount to currency format
+            </summary>
+            <param name="amount">The amount</param>
+            <returns>String converted in currency format</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.ModelHelper.GetPaymentMethod(System.Nullable{System.Int32})">
+            <summary>
+            Gets the payment method string.
+            </summary>
+            <param name="paymentMethod">The payment method 0 = Cash, 1 = Card.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Helpers.TransactionsReportRowsBuilder">
+            <summary>
+            TransactionsReportRowsBuilder
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Helpers.TransactionsReportRowsBuilder.Rows">
+            <summary>
+            Rows
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Helpers.TransactionsReportRowsBuilder.#ctor">
+            <summary>
+            TransactionsReportRowsBuilder
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.BaseReportRowModel">
+            <summary>
+            Base report row model
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.BaseReportRowModel.Id">
+            <summary>
+            Gets or sets row id
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.BaseReportRowModel.RowType">
+            <summary>
+            Gets or sets row type
+            0 = Data Row, 1 = Sub Total, 2 = Grand Total
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.BaseReportRowModel.IsActive">
+            <summary>
+            Is Active (by default - true)
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.BaseReportRowModel.GetDataRowType">
+            <summary>
+            Get data row type
+            </summary>
+            <returns>0</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.BaseReportRowModel.GetSubTotalRowType">
+            <summary>
+            Get sub total row type
+            </summary>
+            <returns>1</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.BaseReportRowModel.GetGrandTotalRowType">
+            <summary>
+            Get grand total row type
+            </summary>
+            <returns>2</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.BranchModel">
+            <summary>
+            The branch model.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.BranchModel.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.BranchModel"/> class.
+            </summary>
+            <param name="name">The name.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.BranchModel.#ctor(System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.BranchModel"/> class.
+            </summary>
+            <param name="branch">The branch.</param>
+            <param name="apsNo">The aps no.</param>
+            <param name="nameDesc">The name desc.</param>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.BranchModel.Id">
+            <summary>
+            Gets or sets the id.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.BranchModel.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.CardPaymentModel">
+            <summary>
+            CardPaymentModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentModel.Cards">
+            <summary>
+             Gets or sets the Cards.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel">
+            <summary>
+            CardPaymentTransactionsReportRowModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.Network">
+            <summary>
+            Network
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.LocationCode">
+            <summary>
+            Get or Set LocationCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.ServicePointCode">
+            <summary>
+            Get or Set ServicePointCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.DeliveredTransactions">
+            <summary>
+            Get or Set DeliveredTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.CollectedByCardInTotal">
+            <summary>
+            Get or Set CollectedByCardInTotal
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.CardValue">
+            <summary>
+            Get or Set DenoItems
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.CardPaymentTransactionsReportRowModel.Clone">
+            <summary>
+            Get or Set Get or Set LocationCode
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.DailyDispensedModel">
+            <summary>
+            Daily Dispensed Model
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyDispensedModel.CashOutType">
+            <summary>
+            CashOutType
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel">
+            <summary>
+            DailyDispensedPiecesPerDenominationReportRow Model
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel.Network">
+            <summary>
+            Network
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel.LocationCode">
+            <summary>
+            Get or Set LocationCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel.ServicePointCode">
+            <summary>
+            Get or Set ServicePointCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel.DenominationItems">
+            <summary>
+            Get or Set DenoItems
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.DailyDispensedPiecesPerDenominationReportRowModel.Clone">
+            <summary>
+            Get or Set Get or Set LocationCode
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.DailyRequestedTransactionsModel">
+            <summary>
+            DailyRequestedTransactionsModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsModel.OrderStatuses">
+            <summary>
+            Get or Set OrderStatuses.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel">
+            <summary>
+            DailyRequestedTransactionsReportRowModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.Network">
+            <summary>
+            Network
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.LocationCode">
+            <summary>
+            Get or Set LocationCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.ServicePointCode">
+            <summary>
+            Get or Set ServicePointCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.Unknown">
+            <summary>
+            Get or Set Unknown
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.NotProcessed">
+            <summary>
+            Get or Set NotProcessed
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.InProcess">
+            <summary>
+            Get or Set InProcess
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.CanceledByUser">
+            <summary>
+            Get or Set CanceledByUser
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.CanceledByTimeout">
+            <summary>
+            Get or Set CanceledByTimeout
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.WaitForDelivery">
+            <summary>
+            Get or Set WaitforDelivery
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.Completed">
+            <summary>
+            Get or Set Completed
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.Refused">
+            <summary>
+            Get or Set Refused
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.DailyRequestedTransactionsReportRowModel.Clone">
+            <summary>
+            Get or Set Get or Set LocationCode
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.DateTimeFilterModel">
+            <summary>
+            The date time search model.
+            FROM DATE: default today (date format DD/MM/YYYY)
+            UNTIL DATE: default today(date format DD/MM/YYYY)
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DateTimeFilterModel.FromDate">
+            <summary>
+            Gets or sets the from date.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.DateTimeFilterModel.ToDate">
+            <summary>
+            Gets or sets the to date.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.DateTimeFilterModel.ToString">
+            <summary>
+            Overriding the ToString to generate string representation of the object
+            Mainly to be used to logging.
+            </summary>
+            <returns>JSON string of the current object.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.Mapping.MappingProfile">
+            <summary>
+            The mapping profile.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.Mapping.MappingProfile.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.Mapping.MappingProfile"/> class.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.ProductModel">
+            <summary>
+            The product model.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.ProductModel.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.ProductModel"/> class.
+            </summary>
+            <param name="apsOnlineCode">The aps online code.</param>
+            <param name="grDesc">The gr desc.</param>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.ProductModel.Id">
+            <summary>
+            Gets or sets the id.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.ProductModel.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionDetailsModel">
+            <summary>
+            The transaction details model.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.TransactionDetailsModel.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.Decimal},System.String,System.String,System.Decimal,System.Nullable{System.Int32},System.Nullable{System.Byte},System.Nullable{System.Int32})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.TransactionDetailsModel"/> class.
+            </summary>
+            <param name="branch">The branch.</param>
+            <param name="apsNumber">The aps number.</param>
+            <param name="terminalName">The terminal name.</param>
+            <param name="date">The date.</param>
+            <param name="time">The time.</param>
+            <param name="product">The product.</param>
+            <param name="amount">The amount.</param>
+            <param name="phoneNumber">The phone number.</param>
+            <param name="accountNumber">The account number.</param>
+            <param name="serialNumber">The serial number.</param>
+            <param name="filler2">The filler2.</param>
+            <param name="msgStatus">The msg status.</param>
+            <param name="paymentMethod">The payment method 0 = Cash, 1 = Card.</param>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Id">
+            <summary>
+            Gets or sets the id.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Date">
+            <summary>
+            Gets or sets the date.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Time">
+            <summary>
+            Gets or sets the time.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Branch">
+            <summary>
+            Gets or sets the branch.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.ApsNumber">
+            <summary>
+            Gets or sets the aps number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.AccountNumber">
+            <summary>
+            Gets or sets the account number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.PhoneNumber">
+            <summary>
+            Gets or sets the phone number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Amount">
+            <summary>
+            Gets or sets the amount.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.SerialNumber">
+            <summary>
+            Gets or sets the serial number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Filler2">
+            <summary>
+            Gets or sets the filler2.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.TerminalName">
+            <summary>
+            Gets or sets the terminal name.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.Product">
+            <summary>
+            Gets or sets the product.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.MsgStatus">
+            <summary>
+            Gets or sets the msg status.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.DateAndTime">
+            <summary>
+            Gets or sets the date and time.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.MsgStatusId">
+            <summary>
+            Gets the msg status.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsModel.PaymentMethod">
+            <summary>
+            Gets or sets the payment method
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionDetailsSearchModel">
+            <summary>
+            The detailed transaction search model.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsSearchModel.AllBranches">
+            <summary>
+            Gets a value indicating whether all branches.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsSearchModel.AllProducts">
+            <summary>
+            Gets a value indicating whether all products.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsSearchModel.Branches">
+            <summary>
+            Gets or sets the branches.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionDetailsSearchModel.Products">
+            <summary>
+            Gets or sets the account types.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionModel">
+            <summary>
+            The suspect transaction model.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.TransactionModel.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.Decimal},System.String,System.String,System.Decimal,System.Nullable{System.Int32},System.Nullable{System.Byte},System.Nullable{System.Int32})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Models.TransactionModel"/> class.
+            </summary>
+            <param name="branch">The branch.</param>
+            <param name="apsNumber">The aps number.</param>
+            <param name="terminalName">The terminal name.</param>
+            <param name="date">The date.</param>
+            <param name="time">The time.</param>
+            <param name="product">The product.</param>
+            <param name="amount">The amount.</param>
+            <param name="phoneNumber">The phone number.</param>
+            <param name="accountNumber">The account number.</param>
+            <param name="serialNumber">The serial number.</param>
+            <param name="filler2">The filler2.</param>
+            <param name="msgStatus">The msg status.</param>
+            <param name="paymentMethod">The payment method 0 = Cash, 1 = Card.</param>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Id">
+            <summary>
+            Gets or sets the id.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Branch">
+            <summary>
+            Gets or sets the branch.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.ApsNumber">
+            <summary>
+            Gets or sets the aps number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.TerminalName">
+            <summary>
+            Gets or sets the terminal name.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.DateAndTime">
+            <summary>
+            Gets or sets the date and time.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Product">
+            <summary>
+            Gets or sets the product.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Amount">
+            <summary>
+            Gets or sets the amount.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.PhoneNumber">
+            <summary>
+            Gets or sets the phone number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.AccountNumber">
+            <summary>
+            Gets or sets the account number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.SerialNumber">
+            <summary>
+            Gets or sets the serial number.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Filler2">
+            <summary>
+            Gets or sets the filler2.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.MsgStatus">
+            <summary>
+            Gets the msg status.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Date">
+            <summary>
+            Gets or sets the date.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.Time">
+            <summary>
+            Gets or sets the time.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionModel.PaymentMethod">
+            <summary>
+            Gets or sets the payment method
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionReportBaseModel">
+            <summary>
+            TransactionReportBaseModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionReportBaseModel.LocationCodes">
+            <summary>
+             Gets or sets the LocationCodes.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionReportBaseModel.ServicePointCodes">
+            <summary>
+             Gets or sets the ServicePointCodes.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionSearchModel">
+            <summary>
+            The transaction search model.
+            FROM DATE: default today (date format DD/MM/YYYY)
+            UNTIL DATE: default today(date format DD/MM/YYYY)
+            STATUS: Single Value Selection List Box | Available Values: SUSPECT, MANUALLY COLSED | Default Value: SUSPECT
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionSearchModel.Status">
+            <summary>
+            Gets or sets the transaction status.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionsReportModel">
+            <summary>
+            TransactionsReportModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportModel.TransactionType">
+            <summary>
+            Gets or sets the TransactionType.
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportModel.PaymentType">
+            <summary>
+            Gets or sets the PaymentType.
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Models.TransactionsReportRowModel">
+            <summary>
+            TransactionsReportRowModel
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.Network">
+            <summary>
+            Gets or sets Network
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.LocationCode">
+            <summary>
+            Gets or sets LocationCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.ServicePointCode">
+            <summary>
+            Gets or sets ServicePointCode
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.TotalDeliveredTransactions">
+            <summary>
+            Gets or sets TotalDeliveredTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.PrepaidTransactions">
+            <summary>
+            Gets or sets PrepaidTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.PaymentTransactions">
+            <summary>
+            Gets or sets PaymentTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.CashTransactions">
+            <summary>
+            Gets or sets CashTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.CollectedByCash">
+            <summary>
+            Gets or sets CollectedByCash
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.CardTransactions">
+            <summary>
+            Gets or sets CardTransactions
+            </summary>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Models.TransactionsReportRowModel.CollectedByCard">
+            <summary>
+            Gets or sets CollectedByCard
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Models.TransactionsReportRowModel.Clone">
+            <summary>
+            Gets or sets Clone
+            </summary>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Program">
+            <summary>
+            The program.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Program.Main(System.String[])">
+            <summary>
+            Mains the.
+            </summary>
+            <param name="args">The args.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the host builder.
+            </summary>
+            <param name="args">The args.</param>
+            <returns>An IHostBuilder.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Branches.IBranchesService">
+            <summary>
+            The branches service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Branches.IBranchesService.GetBranchesAsync">
+            <summary>
+            Gets the branches async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Branches.Impl.BranchesService">
+            <summary>
+            The branches service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Branches.Impl.BranchesService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.Branches.Impl.BranchesService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Services.Branches.Impl.BranchesService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Branches.Impl.BranchesService.GetBranchesAsync">
+            <summary>
+            Gets the branches async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.ICardPaymentTransactionsReportService">
+            <summary>
+            ICardPaymentTransactionsReportService
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.ICardPaymentTransactionsReportService.Filter(CF.TransactionServer.Api.Models.CardPaymentModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.ICardPaymentTransactionsReportService.GetCards">
+            <summary>
+            GetCards
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.ICardPaymentTransactionsReportService.FirstCharToLowerCase(System.String)">
+            <summary>
+            FirstCharToLowerCase
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService">
+            <summary>
+            CardPaymentTransactionsReportService
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService})">
+            <summary>
+            TransactionsReportService
+            </summary>
+            <param name="context"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService.Filter(CF.TransactionServer.Api.Models.CardPaymentModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService.GetCards">
+            <summary>
+            GetCards
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.CardPaymentTransactionsReport.Impl.CardPaymentTransactionsReportService.FirstCharToLowerCase(System.String)">
+            <summary>
+            FirstCharToLowerCase
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.IDailyDispensedPiecesPerDenominationReportService">
+            <summary>
+            Daily Dispensed Pieces Per Denomination Report Service Interface
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.IDailyDispensedPiecesPerDenominationReportService.Filter(CF.TransactionServer.Api.Models.DailyDispensedModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.Impl.DailyDispensedPiecesPerDenominationReportService">
+            <summary>
+            Daily Dispensed Pieces Per Denomination Report Service
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.Impl.DailyDispensedPiecesPerDenominationReportService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.Impl.DailyDispensedPiecesPerDenominationReportService})">
+            <summary>
+            DailyDispensedPiecesPerDenominationReportService Constructor
+            </summary>
+            <param name="context"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyDispensedPiecesPerDenominationReport.Impl.DailyDispensedPiecesPerDenominationReportService.Filter(CF.TransactionServer.Api.Models.DailyDispensedModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.IDailyRequestedTransactionsReportService">
+            <summary>
+            Daily Requested Transactions Report Service Interface
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.IDailyRequestedTransactionsReportService.Filter(CF.TransactionServer.Api.Models.DailyRequestedTransactionsModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.IDailyRequestedTransactionsReportService.GetOrderStatus">
+            <summary>
+            GetOrderStatus
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService">
+            <summary>
+            Daily Requested Transactions Report Service
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService})">
+            <summary>
+            TransactionsReportService
+            </summary>
+            <param name="context"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService.Filter(CF.TransactionServer.Api.Models.DailyRequestedTransactionsModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService.GetOrderStatus">
+            <summary>
+            GetOrderStatus
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DailyRequestedTransactionsReport.Impl.DailyRequestedTransactionsReportService.GetOrderStatusName(System.Int32)">
+            <summary>
+            GetOrderStatusName
+            </summary>
+            <param name="orderStatus"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Orders.Impl.OrderService">
+            <summary>
+            The Orders service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,CF.EventBus.RabbitMQ.Sender.IEventSender,AutoMapper.IMapper,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.Orders.Impl.OrderService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Services.Orders.Impl.OrderService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="sender">The sender.</param>
+            <param name="httpContext">The http context.</param>
+            <param name="logger">The logger.</param>
+            <param name="mapper">The mapper.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.PostOrderAsync(TestPlugin.PickUP.OrderExtModel)">
+            <summary>
+            service to place order the order.
+            </summary>
+            <param name="model">The OrderExtModel model.</param>
+            <returns>A Task(Guid Id).</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.SaveOrderPaymentType(TestPlugin.PickUP.OrderPaymentTypeExtModel,System.Guid)">
+            <summary>
+            save list of order cash Ins
+            </summary>
+            <param name="payment">The OrderPaymentTypeExtModel model</param>
+            <param name="orderId">RThe orderId</param>
+            <returns>Guid Id of OrderPaymentTypeEntity .</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.SaveCashIns(System.Collections.Generic.List{TestPlugin.PickUP.CashInModel},System.Guid,System.Guid)">
+            <summary>
+            save list of order cash Ins
+            </summary>
+            <param name="cashIns">List of cashins</param>
+            <param name="orderId">RThe orderId</param>
+            <param name="paymentTypeId">The paymentTypeId</param>
+            <returns>void.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.SaveCashOuts(System.Collections.Generic.List{TestPlugin.PickUP.CashOutModel},System.Guid,System.Guid)">
+            <summary>
+            save list of order cash Outs
+            </summary>
+            <param name="cashOuts">List of cashOuts</param>
+            <param name="orderId">RThe orderId</param>
+            <param name="paymentTypeId">The paymentTypeId</param>
+            <returns>void.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.Impl.OrderService.SaveImbalances(System.Collections.Generic.List{TestPlugin.PickUP.OrderImbalance},System.Guid,System.Guid)">
+            <summary>
+            save list of order Imbalances
+            </summary>
+            <param name="OrderImbalances">List of OrderImbalances</param>
+            <param name="orderId">RThe orderId</param>
+            <param name="paymentTypeId">The paymentTypeId</param>
+            <returns>void.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Orders.IOrderServices">
+            <summary>
+            The orders service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Orders.IOrderServices.PostOrderAsync(TestPlugin.PickUP.OrderExtModel)">
+            <summary>
+            service to place order the order.
+            </summary>
+            <param name="model">The OrderExtModel model.</param>
+            <returns>A Task(Guid Id).</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Products.Impl.ProductsService">
+            <summary>
+            The products service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Products.Impl.ProductsService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.Products.Impl.ProductsService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Services.Products.Impl.ProductsService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Products.Impl.ProductsService.GetProductsAsync">
+            <summary>
+            Gets the products async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Products.IProductsService">
+            <summary>
+            The products service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Products.IProductsService.GetProductsAsync">
+            <summary>
+            Gets the products async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService">
+            <summary>
+            The transaction details service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService.GetTransactionsAsync(CF.TransactionServer.Api.Models.TransactionDetailsSearchModel)">
+            <summary>
+            Gets the transactions async.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DetailedTransaction.Impl.TransactionDetailsService.GetQuery(System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TlfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TdfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.BankProductEntity},CF.TransactionServer.Api.Models.TransactionDetailsSearchModel)">
+            <summary>
+            Gets the query.
+            </summary>
+            <param name="tlfQuery">The tlf query.</param>
+            <param name="tdfQuery">The tdf query.</param>
+            <param name="bankProductQuery">The bank product query.</param>
+            <param name="model">The model.</param>
+            <returns>An IQueryable.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.DetailedTransaction.ITransactionDetailsService">
+            <summary>
+            The transaction details service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.DetailedTransaction.ITransactionDetailsService.GetTransactionsAsync(CF.TransactionServer.Api.Models.TransactionDetailsSearchModel)">
+            <summary>
+            Gets the transactions async.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService">
+            <summary>
+            TransactionsReportService
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService})">
+            <summary>
+            TransactionsReportService
+            </summary>
+            <param name="context"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.Filter(CF.TransactionServer.Api.Models.TransactionsReportModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetSPCodes">
+            <summary>
+            GetSPCodes
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetLocCodes">
+            <summary>
+            GetSPCodes
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetPrepaidTrasaction">
+            <summary>
+            GetPrepaidTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetPaymentTrasaction">
+            <summary>
+            GetPaymentTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetCashTrasaction">
+            <summary>
+            GetCashTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.Impl.TransactionsReportService.GetCardTrasaction">
+            <summary>
+            GetPaymentTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService">
+            <summary>
+            ITransactionsReportService
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.Filter(CF.TransactionServer.Api.Models.TransactionsReportModel)">
+            <summary>
+            Filter
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetSPCodes">
+            <summary>
+            GetSPCodes
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetLocCodes">
+            <summary>
+            GetLocCodes
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetPrepaidTrasaction">
+            <summary>
+            GetPrepaidTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetPaymentTrasaction">
+            <summary>
+            GetPaymentTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetCashTrasaction">
+            <summary>
+            GetCashTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.TransactionsReport.ITransactionsReportService.GetCardTrasaction">
+            <summary>
+            GetCardTrasaction
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService">
+            <summary>
+            The transactions service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.#ctor(CF.TransactionServer.Domain.Database.DEH_DEVContext,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="sender">The sender.</param>
+            <param name="httpContext">The http context.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.Get(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the paged result.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A Shared.Models.PagedResult&lt;TransactionModel&gt;.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.GetTransactions(CF.TransactionServer.Api.Models.TransactionSearchModel)">
+            <summary>
+            Gets the transactions.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.GetQuery(System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TlfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TdfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.BankProductEntity},CF.TransactionServer.Api.Models.TransactionSearchModel)">
+            <summary>
+            Gets the query.
+            </summary>
+            <param name="tlfQuery">The tlf query.</param>
+            <param name="tdfQuery">The tdf query.</param>
+            <param name="bankProductQuery">The bank product query.</param>
+            <param name="model">The model.</param>
+            <returns>An IQueryable.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.GetQuery(System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TlfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.TdfEntity},System.Linq.IQueryable{CF.TransactionServer.Domain.Entities.BankProductEntity})">
+            <summary>
+            Gets the query.
+            </summary>
+            <param name="tlfQuery">The tlf query.</param>
+            <param name="tdfQuery">The tdf query.</param>
+            <param name="bankProductQuery">The bank product query.</param>
+            <returns>An IQueryable.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.RePost(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            RePost the transaction.
+            </summary>
+            <param name="listOfIDs">The list of ids to be reposted.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.CreateAfterSaveEvent(System.String)">
+            <summary>
+            Creates the after save event.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.Impl.TransactionsService.ManuallyClose(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            Manually close the transaction.
+            </summary>
+            <param name="listOfIDs">The list of ids to be reposted.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Services.Transactions.ITransactionsService">
+            <summary>
+            The transactions service.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.ITransactionsService.Get(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the paged result.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A PagedResult.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.ITransactionsService.GetTransactions(CF.TransactionServer.Api.Models.TransactionSearchModel)">
+            <summary>
+            Gets the transactions.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A list of TransactionModels.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.ITransactionsService.RePost(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            RePost the transaction.
+            </summary>
+            <param name="listOfIDs">The list of ids to be reposted.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Services.Transactions.ITransactionsService.ManuallyClose(System.Collections.Generic.List{System.Decimal})">
+            <summary>
+            Manually close the transaction.
+            </summary>
+            <param name="listOfIDs">The list of ids to be reposted.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.TransactionServer.Api.Startup">
+            <summary>
+            The startup.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.TransactionServer.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.TransactionServer.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.ConfigureAutoMapper(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the auto mapper.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.ConfigureSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the swagger.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.TransactionServer.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.TransactionServer.Api.Startup},CF.TransactionServer.Domain.Database.DEH_DEVContext)">
+            <summary>
+            Configures the.
+            </summary>
+            <param name="app">The app.</param>
+            <param name="env">The env.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The logger.</param>
+            <param name="context">The database context.</param>
+        </member>
+        <member name="T:TestPlugin.PickUP.BasicModel">
+            <summary>
+            The Basic Model
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.Id">
+            <summary>
+            DB Id
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.CreateTime">
+            <summary>
+            Create Time
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.CreateUser">
+            <summary>
+            Create User
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.UpdateTime">
+            <summary>
+            Update Time
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.UpdateUser">
+            <summary>
+            Update User
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.BasicModel.Concurrent">
+            <summary>
+            Concurrency index
+            </summary>
+            
+        </member>
+        <member name="T:TestPlugin.PickUP.CashFlowModel">
+            <summary>
+            The CashFlowModel for CashIns and CashOuts
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.CashFlowModel.OrderId">
+            <summary>
+            Orders.Id external key
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.CashFlowModel.PaymentTypeId">
+            <summary>
+            PaymentType.Id external key
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.CashFlowModel.Denomination">
+            <summary>
+            Denomination ex: 0.01, 0.5, 2 euros
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.CashFlowModel.Items">
+            <summary>
+            Number of banknotes or coins
+            </summary>
+            
+        </member>
+        <member name="T:TestPlugin.PickUP.CashInModel">
+            <summary>
+            Describes cashed-in analysis  of specific denomination  
+            </summary>
+        </member>
+        <member name="T:TestPlugin.PickUP.CashOutModel">
+            <summary>
+            Describes cashed-out analysis of specific denomination  
+            </summary>
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderExtModel">
+            <summary>
+            The Order Extension Model
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderExtModel.PaymentTypes">
+            <summary>
+            List of OrderPaymentTypeExtModel
+            </summary>
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderImbalance">
+            <summary>
+            describe money did not returned to customer by kiosk
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderImbalance.OrderId">
+            <summary>
+            Orders.Id external key
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderImbalance.PaymentTypeId">
+            <summary>
+            PaymentType.Id external key
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderImbalance.Amount">
+            <summary>
+            Amount  did not returned to customer by kiosk
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderImbalance.ImbalanceType">
+            <summary>
+            Reason of Imbalance [IncompletePayment=1, UnableToDispense = 2, UnableToDispenseWithError = 3,ChangesRetracted =4 ]
+            </summary>
+            
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderModel">
+            <summary>
+            The Order Model
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.OrderId">
+            <summary>
+            CRM's order Id
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.PickupCode">
+            <summary>
+            Short order code
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.Availability">
+            <summary>
+            CRM's Order availability [Unknown = 0,NotReady= 1, Ready = 2, Delivered = 3 ]
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.OrderIdentification">
+            <summary>
+            Order Identification Type [QrCodeScan = 1 , ManualΕntry = 2]
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.OriginalCollectableAmount">
+            <summary>
+            Amount (returned by CRM) must be paid to kiosk (cash or card)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CollectableAmount">
+            <summary>
+            Amount must be paid to kiosk (cash or card).
+            CollectableAmount = OriginalCollectableAmount (of the same record) - CashBalance (of previous record with the same OrderId)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.NetAmount">
+            <summary>
+            Order's Total Net Amount  (given by CRM)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.VatAmount">
+            <summary>
+            Order's Total VAT Amount (given by CRM)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CustomerName">
+            <summary>
+            Customer Name
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.Mobile">
+            <summary>
+            Customer mobile
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.OrderType">
+            <summary>
+            Order Type (Retail=1, Wholesale=2)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.PinRequested">
+            <summary>
+            true if pin is requested
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.OrderStatus">
+            <summary>
+            Order Status [InProcess=1,CanceledByUser=2, CanceledByTimeout=3, WaitforDelivery=4, Completed =5, Refused=6 ]
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.HlpButPressed">
+            <summary>
+            true if the help button has pressed at least once
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CashInAmount">
+            <summary>
+            Total Cashed-in Amount. Sum of (SMCashins.Denomination * SMCashins.Items)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CardInAmount">
+            <summary>
+            Total Amount payed by card. 
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CashOutAmount">
+            <summary>
+            Total Amount Cashed-out (Actual). Sum of (SMCashouts.Denomination * SMCashouts.Items)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CashBalance">
+            <summary>
+            Total Amount not returned to customer (analysed by Imbalances)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.CashBalanceIsPayed">
+            <summary>
+            true if customer finally payed the CashBalance by cashier
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.ServicePointCode">
+            <summary>
+            ServicePoint Code (see CF.ServicePoint)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.LocationCode">
+            <summary>
+            LocationCode (see CF.ServicePoint)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.UploadTime">
+            <summary>
+            Uploaded Time
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.DeliveredByUser">
+            <summary>
+            user (first and last name) who closed the order
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderModel.UploadStatus">
+            <summary>
+            Uploaded Status
+            </summary>
+            
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderPaymentTypeExtModel">
+            <summary>
+            The Order Payment Type Extension Model
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeExtModel.CashIns">
+            <summary>
+            cashed-in analysis per denomination (only if OrderPaymentType = cash)
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeExtModel.CashOuts">
+            <summary>
+            cashed-out analysis per denomination (only if OrderPaymentType = cash)
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeExtModel.Imbalances">
+            <summary>
+            The list of changes imbalances (only if OrderPaymentType = cash)
+            </summary>
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderPaymentTypeModel">
+            <summary>
+            describes a way (cash, card,...) a customer has payed for his order
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeModel.OrderId">
+            <summary>
+            Orders.Id Orders.Id external key
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeModel.OrderPaymentType">
+            <summary>
+            Type of the payment [Cash=0,Card=1]
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeModel.Amount">
+            <summary>
+            Total amount (Actual) of payment type. Ex: 20€ cash, 15€ card
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeModel.Currency">
+            <summary>
+            Currency. ex: euro, dollar,...
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderPaymentTypeModel.CardInfo">
+            <summary>
+            additional card info (only if OrderPaymentType  cash)
+            </summary>
+            
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderStatusRequestModel">
+            <summary>
+            Request για λήψη πληροφοριών παραγγελίας (από  Business App σε Store Manager)
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusRequestModel.OrderId">
+            <summary>
+            Original Order Id.(κωδικός παραγγελίας)
+            Πρέπει να υπάρχει αν δεν υπάρχει ο Εναλλακτικός Κωδικός Pickup
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusRequestModel.PickupCode">
+            <summary>
+            Εναλλακτικός Κωδικός Pickup (scanned).
+            Πρέπει να υπάρχει αν δεν υπάρχει ο κωδικός παραγγελίας
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusRequestModel.OrderIdentification">
+            <summary>
+            QrCodeScan = 1, ManualΕntry = 2
+            </summary>
+        </member>
+        <member name="T:TestPlugin.PickUP.OrderStatusResponseModel">
+            <summary>
+            Response για λήψη πληροφοριών παραγγελίας (από Store Manager σε Business App)
+            </summary>
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.Id">
+            <summary>
+            DB Order Id
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.Availability">
+            <summary>
+            Availability [Unknown = 0,NotAvailable = 1,Available = 2,  Delivered = 3]
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.OrderId">
+            <summary>
+            Original Order Id (κωδικός παραγγελίας SRS)
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.CollectableAmount">
+            <summary>
+            Προς Είσπραξη Ποσό
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.NetAmount">
+            <summary>
+            Συνολικό Καθαρό Ποσό Παραγγελίας
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.VatAmount">
+            <summary>
+            Ποσό ΦΠΑ
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.CustomerName">
+            <summary>
+            Ονομα Πελάτη
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.Mobile">
+            <summary>
+            Κινητό Τηλέφωνο
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.OrderType">
+            <summary>
+            Τύπος Παραγγελίας (Λιανική=1, Χονδρική=2)
+            retail=1 , wholesale=2
+            </summary>
+            
+        </member>
+        <member name="P:TestPlugin.PickUP.OrderStatusResponseModel.Pin">
+            <summary>
+            Pin επιβεβαίωσης μέσω κινητού.
+            </summary>
+            
+        </member>
+    </members>
+</doc>

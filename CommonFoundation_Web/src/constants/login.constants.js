@@ -1,0 +1,14 @@
+import { GLOBAL_STATUS } from "../system/global-enums";
+export const loginConstants = {
+  REGISTER: "USERS_REGISTER",
+  LOGIN: "USERS_LOGIN",
+  LOGOUT: "USERS_LOGOUT",
+  EMAIL_VERIFIED: "EMAIL_VERIFIED",
+  LOGIN_STATUS: {
+    ...GLOBAL_STATUS,
+    DOUBLE_ACCOUNT_LOCK: 3,
+    PERMANENT_ACCOUNT_LOCK: 4,
+    BANNED_ACCOUNT: 5,
+    UNKNOWN_STATUS: 6,
+  },
+};

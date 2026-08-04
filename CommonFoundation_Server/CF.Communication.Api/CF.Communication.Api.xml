@@ -1,0 +1,447 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.Communication.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.Communication.Api.Events.Handlers.SendAlertEmailEventHandler">
+            <summary>
+            SendAlertEmailEventHandler
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Events.Handlers.SendAlertEmailEventHandler.#ctor(Microsoft.Extensions.Options.IOptions{CF.Communication.Api.Services.Email.SMTP.SMTPOptions},Microsoft.Extensions.Configuration.IConfiguration,CF.Communication.Api.Services.Viber.IMsgSender)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Events.Handlers.SendEmailEventHandler"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Events.Handlers.SendAlertEmailEventHandler.HandlerEvent(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="eventMsg"></param>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="T:CF.Communication.Api.Events.Handlers.SendEmailEventHandler">
+            <summary>
+            The send email event handler.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Events.Handlers.SendEmailEventHandler.#ctor(CF.Communication.Api.Services.Email.IMailMsgSender,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Events.Handlers.SendEmailEventHandler"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Events.Handlers.SendEmailEventHandler.HandlerEvent(System.String)">
+            <summary>
+            Handles the event.
+            </summary>
+            <param name="eventMsg">The event msg.</param>
+        </member>
+        <member name="M:CF.Communication.Api.Events.Handlers.SendEmailEventHandler.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.QueueHandlerMappingFactory">
+            <summary>
+            The queue handler mapping factory.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.QueueHandlerMappingFactory.#ctor(Microsoft.Extensions.Options.IOptions{CF.Communication.Api.Services.Email.SMTP.SMTPOptions},System.IServiceProvider)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.QueueHandlerMappingFactory"/> class.
+            </summary>
+            <param name="options"></param>
+            <param name="provider">The service provider.</param>
+        </member>
+        <member name="M:CF.Communication.Api.QueueHandlerMappingFactory.GetQueueToHandlerMapping">
+            <summary>
+            Gets the queue to handler mapping.
+            </summary>
+            <returns>A Dictionary of event handlers.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Models.FlowOptions">
+            <summary>
+            Flow of message
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.FlowOptions.Viber">
+            <summary>
+            Viber or SMS flow
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Models.MessageBodyOptions">
+            <summary>
+            This is a message Body
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageBodyOptions.Text">
+            <summary>
+            Text = {message}
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageBodyOptions.Caption">
+            <summary>
+            Caption = "Click Here"
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageBodyOptions.Action">
+            <summary>
+            action = "http://example.com/"
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageBodyOptions.Image">
+            <summary>
+            Image  = "http://aplaceholder.com/350x350"
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Models.MessageOptions">
+            <summary>
+            Json to send on URL
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.Url">
+            <summary>
+            Url
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.HeaderName">
+            <summary>
+            HeaderName
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.HeaderValue">
+            <summary>
+            HeaderValue
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.Chennel">
+            <summary>
+            Chennel = B9oD47
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.Unique_id">
+            <summary>
+            unique_id = "auto"
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.Destination">
+            <summary>
+            Destination = MobileNumber
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.MessageOptions.Flow">
+            <summary>
+            Flow of message
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Models.ViberOptions">
+            <summary>
+            Viber or SMS Flow
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.ViberOptions.Message">
+            <summary>
+            Message Body to send
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.ViberOptions.Type">
+            <summary>
+            Type = 108
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Models.ViberOptions.Validity_period">
+            <summary>
+            ValidityPeriod = 120
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Program">
+            <summary>
+            The entry point for the Email Service
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Program.Main(System.String[])">
+            <summary>
+            Main Method.
+            </summary>
+            <param name="args">Command Line args</param>
+        </member>
+        <member name="M:CF.Communication.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the web host based on the Startup class.
+            </summary>
+            <param name="args">Command Line args</param>
+            <returns>WebHostBuilder based on Startup.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Email.IMailMsgSender">
+            <summary>
+            The mail message sender.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.IMailMsgSender.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Email.SendGrid.SendGridOptions">
+            <summary>
+            The auth message sender options.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SendGrid.SendGridOptions.SendGridUser">
+            <summary>
+            Gets or sets the send grid user.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SendGrid.SendGridOptions.SenderEmail">
+            <summary>
+            Gets or sets the sender email.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SendGrid.SendGridOptions.SendGridKey">
+            <summary>
+            Gets or sets the send grid key.
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Email.SendGrid.SendGridSender">
+            <summary>
+            The email sender.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SendGrid.SendGridSender.#ctor(Microsoft.Extensions.Options.IOptions{CF.Communication.Api.Services.Email.SendGrid.SendGridOptions})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Services.Email.SendGrid.SendGridSender"/> class.
+            </summary>
+            <param name="optionsAccessor">The configuration options accessor.</param>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SendGrid.SendGridSender.Options">
+            <summary>
+            Gets the configuration options.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SendGrid.SendGridSender.SendEmailAsync(System.String,System.String,System.String)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="email">The email.</param>
+            <param name="subject">The subject.</param>
+            <param name="message">The message.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SendGrid.SendGridSender.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SendGrid.SendGridSender.Execute(System.String,System.String,System.String,System.Collections.Generic.List{SendGrid.Helpers.Mail.EmailAddress})">
+            <summary>
+            Executes the email sending using send grid.
+            </summary>
+            <param name="apiKey">The api key.</param>
+            <param name="subject">The subject.</param>
+            <param name="message">The message.</param>
+            <param name="emails">The email.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Email.SMTP.SMTPOptions">
+            <summary>
+            The SMTP options.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.Server">
+            <summary>
+            Gets or sets the server.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.Port">
+            <summary>
+            Gets or sets the port.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.Username">
+            <summary>
+            Gets or sets the username.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.Password">
+            <summary>
+            Gets or sets the password.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.EncryptionKey">
+            <summary>
+            Gets or sets the Encryption Key.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.From">
+            <summary>
+            Gets or sets the from email address.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.SSLEnabled">
+            <summary>
+            Gets or sets a value indicating whether SSL enabled.
+            </summary>
+        </member>
+        <member name="P:CF.Communication.Api.Services.Email.SMTP.SMTPOptions.DisplayName">
+            <summary>
+            Gets or sets the display name.
+            </summary>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Email.SMTP.SMTPSender">
+            <summary>
+            The SMTP sender.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SMTP.SMTPSender.#ctor(Microsoft.Extensions.Options.IOptions{CF.Communication.Api.Services.Email.SMTP.SMTPOptions},Microsoft.Extensions.Logging.ILogger{CF.Communication.Api.Services.Email.SMTP.SMTPSender})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Services.Email.SMTP.SMTPSender"/> class.
+            </summary>
+            <param name="options">The options.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SMTP.SMTPSender.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Email.SMTP.SMTPSender.SendEmailAsync(System.String,System.String,System.String)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="email">The email.</param>
+            <param name="subject">The subject.</param>
+            <param name="htmlMessage">The html message.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Viber.IMsgSender">
+            <summary>
+            Viber Interface
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.IMsgSender.SendViberAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.ViberAlertUpdateModel)">
+            <summary>
+            Send viber 
+            </summary>
+            <param name="mailMessage"></param>
+            <param name="responseQueue"></param>
+            <param name="viberSetting"></param>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.IMsgSender.SendSMSAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.SMSAlertUpdateModel)">
+            <summary>
+            Send SMS
+            </summary>
+            <param name="mailMessage"></param>
+            <param name="responseQueue"></param>
+            <param name="smsSetting"></param>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.IMsgSender.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.EmailAlertUpdateModel)">
+            <summary>
+            Send Email
+            </summary>
+            <param name="mailMessage"></param>
+            <param name="responseQueue"></param>
+            <param name="emailSmtp"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CF.Communication.Api.Services.Viber.MsgSender">
+            <summary>
+            This is viber sender
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.MsgSender.#ctor(Microsoft.Extensions.Options.IOptions{CF.Communication.Api.Services.Email.SMTP.SMTPOptions},Microsoft.Extensions.Logging.ILogger{CF.Communication.Api.Services.Viber.MsgSender},CF.EventBus.RabbitMQ.Sender.IEventSender,System.IServiceProvider,System.Net.Http.IHttpClientFactory)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Services.Viber.MsgSender"/> class.
+            </summary>
+            <param name="options">The options.</param>
+            <param name="logger">The logger.</param>
+            <param name="sender"></param>
+            <param name="provider"></param>
+            <param name="httpClientFactory"></param>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.MsgSender.SendViberAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.ViberAlertUpdateModel)">
+            <summary>
+            Sends the Viber async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <param name="responseQueue"></param>
+            <param name="viberSetting"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.MsgSender.SendSMSAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.SMSAlertUpdateModel)">
+            <summary>
+            Sends the SMS async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <param name="responseQueue"></param>
+            <param name="smsSetting"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Communication.Api.Services.Viber.MsgSender.SendEmailAsync(CF.Communication.Core.Models.MailMessageModel,CF.Shared.Models.Models.AlertHistoryacknowledgementModel,CF.Shared.Models.Models.EmailAlertUpdateModel)">
+            <summary>
+            Sends the email async.
+            </summary>
+            <param name="mailMessage">The mail message.</param>
+            <param name="responseQueue"></param>
+            <param name="emailSmtp"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Communication.Api.Startup">
+            <summary>
+            The startup of the API project.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Communication.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.Communication.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration object from appsettings.json.
+            </summary>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services to which we can call extension methods or inject IOC objects</param>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.Communication.Api.Startup})">
+            <summary>
+            Configures the application based on environment.
+            </summary>
+            <param name="app">The applicationbuilder object</param>
+            <param name="env">The environment object.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.Communication.Api.Startup.SetupEmailSendingService(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Setups the email sending service.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+    </members>
+</doc>

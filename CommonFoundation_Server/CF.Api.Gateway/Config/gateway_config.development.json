@@ -1,0 +1,344 @@
+{
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:9000"
+  },
+  "Routes": [
+    //*********************** Login Api
+    {
+      "Key": "identity",
+      "SwaggerKey": "users",
+      "UpstreamPathTemplate": "/api/v1/login",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/auth",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6006
+        }
+      ]
+    },
+    //*********************** Auth Api
+    {
+      "Key": "identity",
+      "SwaggerKey": "users",
+      "UpstreamPathTemplate": "/api/v1/auth/VerifyEmail",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/auth/VerifyEmail",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6006
+        }
+      ]
+    },
+    {
+      "Key": "identity",
+      "SwaggerKey": "users",
+      "UpstreamPathTemplate": "/api/v1/auth/ForgotPassword",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/auth/ForgotPassword",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6006
+        }
+      ]
+    },
+    //*********************** Audit API
+    {
+      "Key": "audit",
+      "DownstreamPathTemplate": "/api/v1/audit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/v1/audit",
+      "UpstreamHttpMethod": [ "GET" ],
+      "SwaggerKey": "audit",
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "Key": "audit",
+      "DownstreamPathTemplate": "/api/v1/audit/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/v1/audit/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "SwaggerKey": "audit",
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Users Api
+    {
+      "Key": "user",
+      "SwaggerKey": "user",
+      "UpstreamPathTemplate": "/api/v1/user/userDetail/translations",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/userDetail/translations",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6006
+        }
+      ]
+    },
+    {
+      "Key": "user",
+      "SwaggerKey": "user",
+      "UpstreamPathTemplate": "/api/v1/user/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6006
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Common Foundation Api
+    {
+      "Key": "common_ws",
+      "SwaggerKey": "common_ws",
+      "UpstreamPathTemplate": "/common/ws",
+      "DownstreamPathTemplate": "/",
+      "DownstreamScheme": "ws",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6004
+        }
+      ]
+    },
+    {
+      "Key": "common",
+      "SwaggerKey": "common",
+      "UpstreamPathTemplate": "/api/v1/common/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6004
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    {
+      "Key": "common",
+      "SwaggerKey": "common",
+      "UpstreamPathTemplate": "/Images/{everything}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/Images/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6004
+        }
+      ]
+    },
+    //*********************** Communication Service
+    {
+      "Key": "communication",
+      "SwaggerKey": "communication",
+      "UpstreamPathTemplate": "/api/v1/communication/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 9101
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Monitoring Api
+    {
+      "Key": "monitoring",
+      "SwaggerKey": "monitoring",
+      "UpstreamPathTemplate": "/api/v1/monitoring/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6010
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Custom Transaction Server Api
+    {
+      "Key": "cts",
+      "SwaggerKey": "cts",
+      "UpstreamPathTemplate": "/api/v1/cts/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6101
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Total Care Websocket
+    {
+      "Key": "tc_ws",
+      "SwaggerKey": "tc_ws",
+      "UpstreamPathTemplate": "/tc/ws",
+      "DownstreamPathTemplate": "/",
+      "DownstreamScheme": "ws",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6009
+        }
+      ]
+    },
+    {
+      "Key": "tc_ws",
+      "SwaggerKey": "tc_ws",
+      "UpstreamPathTemplate": "/api/v1/tc/hubs/dashboard",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE", "OPTIONS" ],
+      "DownstreamPathTemplate": "/api/v1/hubs/dashboard",
+      "DownstreamScheme": "ws",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6009
+        }
+      ]
+    },
+    //*********************** Total Care Api
+    {
+      "Key": "tc_http",
+      "SwaggerKey": "tc_http",
+      "UpstreamPathTemplate": "/api/v1/tc/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 6009
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    },
+    //*********************** Reports Manager Api
+    {
+      "Key": "reports",
+      "SwaggerKey": "reports",
+      "UpstreamPathTemplate": "/api/v1/reports/DXXRDV",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/DXXRDV",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7101
+        }
+      ]
+    },
+    {
+      "Key": "reports",
+      "SwaggerKey": "reports",
+      "UpstreamPathTemplate": "/api/v1/reports/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7101
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "UserName": "Claims[UserName] > value",
+        "CorelationId": "Claims[jti] > value",
+        "UserId": "Claims[UserId] > value"
+      }
+    }
+  ]
+}

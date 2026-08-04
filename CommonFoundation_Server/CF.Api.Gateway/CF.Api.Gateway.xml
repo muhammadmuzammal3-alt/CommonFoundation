@@ -1,0 +1,372 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.Api.Gateway</name>
+    </assembly>
+    <members>
+        <member name="T:CF.Api.Gateway.Controllers.v1.ServicesController">
+            <summary>
+            The services controller.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Controllers.v1.ServicesController.#ctor(CF.Api.Gateway.Services.RoutesService.IRoutesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Controllers.v1.ServicesController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Controllers.v1.ServicesController.GetAll">
+            <summary>
+            Get all services base urls.
+            </summary>
+            <returns>An IActionResult.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Extensions.GatewayExtensions">
+            <summary>
+            The total care middleware extensions.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Extensions.GatewayExtensions.UseWebSocketsAuthentication(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Uses the web socket authentication middleware.
+            </summary>
+            <param name="builder">The builder.</param>
+            <returns>An IApplicationBuilder.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Extensions.GatewayExtensions.UseCorelationId(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Uses the corelation id.
+            </summary>
+            <param name="builder">The builder.</param>
+            <returns>An IApplicationBuilder.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Extensions.GatewayExtensions.UseSecurityHeaders(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Use security headers middleware.
+            </summary>
+            <param name="builder">The builder.</param>
+            <returns>An IApplicationBuilder.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.AuthMiddlewareSettings">
+            <summary>
+            The request validator configuration options.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Middleware.AuthMiddlewareSettings.Enabled">
+            <summary>
+            Gets or sets a value indicating whether enabled.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Middleware.AuthMiddlewareSettings.AllowedPaths">
+            <summary>
+            Gets or sets the allowed paths.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.AuthMiddlewareSettings.ContainPath(System.String,System.String)">
+            <summary>
+            Contains the path.
+            </summary>
+            <param name="path">The path.</param>
+            <param name="method">The method.</param>
+            <returns>A bool.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.AllowedPath">
+            <summary>
+            The allowed path.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Middleware.AllowedPath.PathKeyword">
+            <summary>
+            Gets or sets the path keyword.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Middleware.AllowedPath.Methods">
+            <summary>
+            Gets or sets the method.
+            </summary>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.CorelationIdMiddleware">
+            <summary>
+            The corelation id middleware.
+            Adds corelation id to header.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.CorelationIdMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Middleware.CorelationIdMiddleware"/> class.
+            </summary>
+            <param name="next">The next.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.CorelationIdMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes asynchronously.
+            </summary>
+            <param name="context">The context.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.RequestValidatorConfiguration">
+            <summary>
+            The request validator configuration.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.RequestValidatorConfiguration.#ctor(Microsoft.Extensions.Options.IOptions{CF.Api.Gateway.Middleware.AuthMiddlewareSettings},CF.Api.Gateway.Services.Authorization.IAuthorizeRoute,Microsoft.Extensions.Logging.ILogger{CF.Api.Gateway.Middleware.RequestValidatorConfiguration})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Middleware.RequestValidatorConfiguration"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.RequestValidatorConfiguration.ValidateRequest(Microsoft.AspNetCore.Http.HttpContext,System.Func{System.Threading.Tasks.Task})">
+            <summary>
+            Validates the request.
+            </summary>
+            <param name="ctx">The HttpContext.</param>
+            <param name="next">The next middleware.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.RequestValidatorConfiguration.PreAuthorizationRequest(Microsoft.AspNetCore.Http.HttpContext,System.Func{System.Threading.Tasks.Task})">
+            <summary>
+            Pre Authorize Request.
+            </summary>
+            <param name="ctx">The HttpContext.</param>
+            <param name="next">The next middleware.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.SecurityHeadersMiddleware">
+            <summary>
+            Custom headers middleware.
+            Adds custom headers to response.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.SecurityHeadersMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Middleware.SecurityHeadersMiddleware"/> class.
+            </summary>
+            <param name="next">The next.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.SecurityHeadersMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes asynchronously.
+            </summary>
+            <param name="context">The context.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Middleware.WebSocketAuthenticationMiddleware">
+            <summary>
+            The web socket authentication middleware.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.WebSocketAuthenticationMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Middleware.WebSocketAuthenticationMiddleware"/> class.
+            </summary>
+            <param name="next">The next.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Middleware.WebSocketAuthenticationMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes asynchronously.
+            </summary>
+            <param name="context">The context.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Program">
+            <summary>
+            The program.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Program.Main(System.String[])">
+            <summary>
+            The Main entry point.
+            </summary>
+            <param name="args">The args.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the host builder.
+            </summary>
+            <param name="args">The args.</param>
+            <returns>An IHostBuilder.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.Authorization.IAuthorizeRoute">
+            <summary>
+            The route authorization interface.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.IAuthorizeRoute.IsAllowedAsync(System.Collections.Generic.List{System.String},System.String,System.String)">
+            <summary>
+            Checks if request is allowed
+            </summary>
+            <param name="allowedScreensList">The List of allowed screens.</param>
+            <param name="path">The path.</param>
+            <param name="method">The method.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute">
+            <summary>
+            The route authorization.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute.#ctor(Microsoft.Extensions.Options.IOptions{CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRouteSettings})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute"/> class.
+            </summary>
+            <param name="options">The cached privileges settings.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute.IsAllowedAsync(System.Collections.Generic.List{System.String},System.String,System.String)">
+            <summary>
+            Checks if request is allowed
+            </summary>
+            <param name="allowedScreensList">The List of allowed screens.</param>
+            <param name="path">The path.</param>
+            <param name="method">The method.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute.IsMappedScreenAllowed(System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String})">
+            <summary>
+            Are the mapped screens allowed.
+            </summary>
+            <param name="mappedScreensList">The mapped screens list.</param>
+            <param name="allowedScreensList">The allowed screens list.</param>
+            <returns>A bool.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute.GetMappedReadOnlyScreens(System.String)">
+            <summary>
+            Gets the list of mapped read only screens.
+            </summary>
+            <param name="controller">The controller.</param>
+            <returns>A list of string.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRoute.GetMappedAdminScreens(System.String)">
+            <summary>
+            Gets the list of mapped admin screens.
+            </summary>
+            <param name="controller">The controller.</param>
+            <returns>A list of string.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRouteSettings">
+            <summary>
+            The authorize route settings.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Services.Authorization.Impl.AuthorizeRouteSettings.ControllersToScreenMappings">
+            <summary>
+            Gets or sets the controllers to screen mappings.
+            </summary>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.Authorization.Impl.ControllersToScreenMapping">
+            <summary>
+            The controllers to screen mapping.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Services.Authorization.Impl.ControllersToScreenMapping.ScreenName">
+            <summary>
+            Gets or sets the screen name.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Services.Authorization.Impl.ControllersToScreenMapping.AdminControllers">
+            <summary>
+            Gets or sets the admin controllers.
+            User could send GET, POST, PUT AND DELETE requests to these controllers.
+            </summary>
+        </member>
+        <member name="P:CF.Api.Gateway.Services.Authorization.Impl.ControllersToScreenMapping.ReadOnlyControllers">
+            <summary>
+            Gets or sets the readonly controllers.
+            User could only send GET request to these controllers.
+            </summary>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.Pinging.PingingService">
+            <summary>
+            The pinging service.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Pinging.PingingService.#ctor(System.IServiceProvider)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Services.Pinging.PingingService"/> class.
+            </summary>
+            <param name="provider">The service provider.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Pinging.PingingService.ExecuteAsync(System.Threading.CancellationToken)">
+            <summary>
+            Executes the logic async.
+            </summary>
+            <param name="stoppingToken">The stopping token.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Pinging.PingingService.PingServicesAsync">
+            <summary>
+            Pings the services async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.Pinging.PingingService.PingApi(System.String)">
+            <summary>
+            Pings the api.
+            </summary>
+            <param name="pingRoute">The api ping route.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.RoutesService.Impl.RoutesService">
+            <summary>
+            The routes service.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.RoutesService.Impl.RoutesService.#ctor(Microsoft.Extensions.Options.IOptions{System.Collections.Generic.List{Ocelot.Configuration.File.FileRoute}})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Services.RoutesService.Impl.RoutesService"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.RoutesService.Impl.RoutesService.GetAll">
+            <summary>
+            Get all services base urls.
+            </summary>
+            <returns>Routes list.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Services.RoutesService.IRoutesService">
+            <summary>
+            The routes service interface.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Services.RoutesService.IRoutesService.GetAll">
+            <summary>
+            Gets all the routes.
+            </summary>
+            <returns>A list of string.</returns>
+        </member>
+        <member name="T:CF.Api.Gateway.Startup">
+            <summary>
+            The startup.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Api.Gateway.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.Api.Gateway.Startup.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.Api.Gateway.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services for the web api project
+            </summary>
+            <param name="services">The services injected</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Api.Gateway.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.Api.Gateway.Startup},System.IServiceProvider)">
+            <summary>
+            Configures the API.
+            </summary>
+            <param name="app">The application builder.</param>
+            <param name="env">The web host environment.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The startup logger.</param>
+            <param name="services">The configured services from service provider.</param>
+        </member>
+    </members>
+</doc>

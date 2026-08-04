@@ -1,0 +1,16 @@
+.container {
+  height: calc(100vh - 50px);
+  width: calc(100vh - 100px);
+  padding: 20px;
+}
+
+.draggable {
+  cursor: -webkit-grab;
+  cursor: grab;
+}
+
+.uk-input,
+.uk-textarea,
+.uk-checkbox {
+  margin-bottom: 10px;
+}

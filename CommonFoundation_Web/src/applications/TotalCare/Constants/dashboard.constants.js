@@ -1,0 +1,5 @@
+export const dashboardConstants = {
+    COMPONENT_NAME: "DASHBOARD",
+    ALL_CONSOLES_DATA: "ALL_CONSOLES_DATA",
+    REFRESH_CONSOLE_DATA: "REFRESH_CONSOLE_DATA"
+};

@@ -1,0 +1,4 @@
+export const catalogueConfigurationConstants = {
+    COMPONENT_NAME: "CATALOGUE_CONFIGURATION",
+    ALL_CATALOGUE_CONFIGURATION: "ALL_CATALOGUE_CONFIGURATION"
+};

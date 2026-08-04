@@ -1,0 +1,83 @@
+# following workflow will be used to deploy unixfor backend on staging server
+# Created on: 29 July, 2021
+
+name: Unixfor Backend Deployment
+
+on:
+  push:
+    branches: [ develop ]
+ 
+jobs:
+  build:
+
+    runs-on: self-hosted
+
+    steps:
+    - name: DEPLOYMENT SCRIPT
+      run: |
+        echo ======== PULL CHANGES
+        cd C:\Backend\commonfoundation_server
+        git pull
+        
+        echo ======== DEPLOYING API GATEWAY
+        cd C:\Backend\commonfoundation_server\CF.Api.Gateway
+        dotnet publish -c Release --output C:\Backend\Output\CF.Api.Gateway
+
+        echo ======== DEPLOYING AUTH API
+        cd C:\Backend\commonfoundation_server\CF.Auth.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.Auth.Api 
+        copy .\CF.Auth.Api.xml C:\Backend\Output\CF.Auth.Api
+        dotnet ef database update
+
+        echo ======== DEPLOYING AUDIT API
+        cd C:\Backend\commonfoundation_server\CF.Audit.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.Audit.Api
+        copy .\CF.Audit.Api.xml C:\Backend\Output\CF.Audit.Api
+        dotnet ef database update
+
+        echo ======== DEPLOYING COMMON FOUNDATION API
+        cd C:\Backend\commonfoundation_server\CF.CommonFoundation.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.Common.Api 
+        copy .\CF.CommonFoundation.Api.xml C:\Backend\Output\CF.Common.Api 
+
+        echo ======== DEPLOYING COMMUNICATION SERVICE
+        cd C:\Backend\commonfoundation_server\CF.Communication.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.Communication
+        copy .\CF.Communication.Api.xml C:\Backend\Output\CF.Communication
+
+        echo ======== DEPLOYING MONITORING API
+        cd C:\Backend\commonfoundation_server\CF.Monitoring.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.Monitoring.Api 
+        copy .\CF.Monitoring.Api.xml C:\Backend\Output\CF.Monitoring.Api
+
+        echo ======== DEPLOYING TRANSACTION SERVER API
+        cd C:\Backend\commonfoundation_server\CF.TransactionServer.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.CustomTransactionServer.Api
+        copy .\CF.TransactionServer.Api.xml C:\Backend\Output\CF.CustomTransactionServer.Api
+        dotnet ef database update
+
+        echo ======== DEPLOYING TOTAL CARE API
+        cd C:\Backend\commonfoundation_server\CF.TotalCare.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.TotalCare.Api
+        dotnet ef database update -c CF.TotalCare.Domain.Database.TotalCareContext 
+
+        echo ======== DEPLOYING REPORTS MANAGER API
+        cd C:\Backend\commonfoundation_server\CF.ReportsManager.Api
+        dotnet publish -c Release --output C:\Backend\Output\CF.ReportsManager.Api
+        copy .\CF.ReportsManager.Api.xml C:\Backend\Output\CF.ReportsManager.Api
+        
+        echo ======== STOPPING IIS
+        iisreset /stop
+
+        robocopy C:\Backend\Output\CF.Api.Gateway C:\inetpub\wwwroot\UnixFor\CF.Api.Gateway /mir
+        robocopy C:\Backend\Output\CF.Auth.Api C:\inetpub\wwwroot\UnixFor\CF.Auth.Api /mir
+        robocopy C:\Backend\Output\CF.Audit.Api C:\inetpub\wwwroot\UnixFor\CF.Audit.Api /mir
+        robocopy C:\Backend\Output\CF.Common.Api C:\inetpub\wwwroot\UnixFor\CF.Common.Api /mir
+        robocopy C:\Backend\Output\CF.Communication C:\inetpub\wwwroot\UnixFor\CF.Communication /mir
+        robocopy C:\Backend\Output\CF.Monitoring.Api C:\inetpub\wwwroot\UnixFor\CF.Monitoring.Api /mir
+        robocopy C:\Backend\Output\CF.CustomTransactionServer.Api C:\inetpub\wwwroot\UnixFor\CF.CustomTransactionServer.Api /mir
+        robocopy C:\Backend\Output\CF.TotalCare.Api C:\inetpub\wwwroot\UnixFor\CF.TotalCare.Api /mir
+        robocopy C:\Backend\Output\CF.ReportsManager.Api C:\inetpub\wwwroot\UnixFor\CF.ReportsManager.Api /mir
+
+        echo ======== STARTING IIS
+        iisreset /start

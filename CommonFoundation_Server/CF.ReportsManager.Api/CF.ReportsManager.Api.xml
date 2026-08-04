@@ -1,0 +1,590 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.ReportsManager.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController">
+            <summary>
+            The Admin Reports Controller.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.#ctor(CF.ReportsManager.Api.Services.Reports.IReportService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.GetAllDataSources">
+            <summary>
+            Gets the data sources list.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.Post(System.String,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Posts the entity.
+            </summary>
+            <param name="reportsModel"></param>
+            <param name="file"></param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.Put(System.String,System.Int32,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Updates the entity.
+            </summary>
+            <param name="reportsModel"></param>
+            <param name="id">The id of the entity.</param>
+            <param name="file"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.Get(System.Int32)">
+            <summary>
+            Gets the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.DownloadReport(System.Int32)">
+            <summary>
+            Gets the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get all entities.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.GetReportTypes">
+            <summary>
+            Get all active.
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.GetActive">
+            <summary>
+            Get all active.
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.Delete(System.Int32)">
+            <summary>
+            Deletes the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple entities by their ids.
+            </summary>
+            <param name="model">The model containing ids of the entities.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Services.ConnectionProviderFactory.MyConnectionProviderService">
+            <summary>
+            MyConnectionProviderService
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Services.ConnectionProviderFactory.MyConnectionProviderService.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.ConnectionProviderFactory.MyConnectionProviderService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILogger{CF.ReportsManager.Api.Services.ConnectionProviderFactory.MyConnectionProviderService})">
+            <summary>
+            Initialize my connection provider service
+            </summary>
+            <param name="configuration"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.ConnectionProviderFactory.MyConnectionProviderService.LoadConnection(System.String)">
+            <summary>
+            Loads connection
+            </summary>
+            <param name="connectionName"></param>
+            <returns></returns>
+            <exception cref="T:System.Collections.Generic.KeyNotFoundException"></exception>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Services.Reports.Impl.ReportService">
+            <summary>
+            The Repor service implementation
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.#ctor(CF.Domain.Core.CFDbContext,Microsoft.Extensions.Configuration.IConfiguration,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.ReportsManager.Api.Services.Reports.Impl.ReportService},CF.Shared.Services.Localizations.ILocalizationsService,Microsoft.AspNetCore.Http.IHttpContextAccessor,CF.EventBus.RabbitMQ.Sender.IEventSender)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.ReportsManager.Api.Services.Reports.Impl.ReportService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="configuration"></param>
+            <param name="mapper">The mapper.</param>
+            <param name="logger">The logger.</param>
+            <param name="localizationsService"></param>
+            <param name="httpContext"></param>
+            <param name="sender">The sender.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.GetDataSources">
+            <summary>
+            Get the list of data sources.
+            </summary>
+            <returns>An ActionResult.</returns>
+            
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.GetReportTypes">
+            <summary>
+            Get the list of data sources.
+            </summary>
+            <returns>An ActionResult.</returns>
+            
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.DownloadReport(CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController,System.Int32)">
+            <summary>
+            download the report.
+            </summary>
+            <param name="controller"></param>
+            <param name="id">The id of the entity.</param>
+            <returns>A address Model.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get all entities.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+            
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.GetActive">
+            <summary>
+            Get all active.
+            </summary>
+            <returns>An list of all active addresses.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.Get(System.Int32)">
+            <summary>
+            Gets the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>A address Model.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.Post(CF.ReportsManager.Api.Models.ReportsModel,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Posts the entity.
+            </summary>
+            <param name="model">The model of the entity.</param>
+            <param name="file"></param>
+            <returns>An ActionResult.</returns>
+            <returns>An null if input parameters are not valid.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.UpsertLocalizationKeys(System.Int32,CF.ReportsManager.Api.Models.ReportsModel)">
+            <summary>
+            Update or insert localization keys
+            </summary>
+            <param name="id"></param>
+            <param name="model"></param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.Put(System.Int32,CF.ReportsManager.Api.Models.ReportsModel,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Updates the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <param name="model">The model of the entity.</param>
+            <param name="file"></param>
+            <returns>A Task.</returns>
+            <returns>Null if input parameters are invalid.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.Delete(System.Int32)">
+            <summary>
+            Deletes the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple entities by their ids.
+            </summary>
+            <param name="model">The model containing ids of the entities.</param>
+            <returns>Delete Response.</returns>
+            <returns>Null, if model state is not valid.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.MultiDelete(System.Int32,System.Collections.Generic.List{CF.Domain.Core.Entities.ReportEntity})">
+            <summary>
+            Gets the delete response.
+            </summary>
+            <param name="total">The total items required to be deleted.</param>
+            <param name="list">The list of items to be deleted.</param>
+            <returns>Delete Response.</returns>
+            <returns>Null, if the list is empty.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.Impl.ReportService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Services.Reports.IReportService">
+            <summary>
+            Interface for Report Service
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.GetDataSources">
+            <summary>
+            Get the List of data sources.
+            </summary>
+            <returns>An ActionResult.</returns>
+            <returns>List of data sources.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.GetReportTypes">
+            <summary>
+            Get all active.
+            </summary>
+            <returns>An list of all active ReportTypes.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.Post(CF.ReportsManager.Api.Models.ReportsModel,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Posts the entity.
+            </summary>
+            <param name="model">The model of the entity.</param>
+            <param name="file"></param>
+            <returns>An ActionResult.</returns>
+            <returns>An null if input parameters are not valid.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.Put(System.Int32,CF.ReportsManager.Api.Models.ReportsModel,Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            Updates the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <param name="model">The model of the entity.</param>
+            <param name="file"></param>
+            <returns>A Task.</returns>
+            <returns>Null if input parameters are invalid.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.Get(System.Int32)">
+            <summary>
+            Gets the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>A AdminReports Model.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.DownloadReport(CF.ReportsManager.Api.Controllers.v1.Common.AdminReportsController,System.Int32)">
+            <summary>
+            Download the Report.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>Download Report.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get all entities.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.GetActive">
+            <summary>
+            Get all active.
+            </summary>
+            <returns>An list of all active AdminReports.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.Delete(System.Int32)">
+            <summary>
+            Deletes the entity.
+            </summary>
+            <param name="id">The id of the entity.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple entities by their ids.
+            </summary>
+            <param name="model">The model containing ids of the entities.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Services.Reports.IReportService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.AdminReportsModel">
+            <summary>
+            The reports Model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.Id">
+            <summary>
+            Gets or sets the user id.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.ReportName">
+            <summary>
+            Gets or sets the Report Name.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.IsActive">
+            <summary>
+            Gets or sets the XmlContent.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.DataSourceName">
+            <summary>
+            Gets or sets a datasource name  
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.Description">
+            <summary>
+            Gets or sets aReportDescription
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.ReportMenuName">
+            <summary>
+            Gets or sets ReportMenuName 
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.IsActivated">
+            <summary>
+            Gets or sets a IsReportActivated
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.ReportTypeId">
+            <summary>
+            Gets or sets a ReportType  
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.DataSource">
+            <summary>
+            Gets or sets a value indicating whether is active.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.ReportType">
+            <summary>
+            Gets or sets report type
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.Applications">
+            <summary>
+            Gets or sets the list of ApplicationsReportModel.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.AdminReportsModel.Roles">
+            <summary>
+            Gets or sets the list of RolesReportModel.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.ApplicationModel">
+            <summary>
+            The Application Model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ApplicationModel.Id">
+            <summary>
+            Gets or sets the db Id.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ApplicationModel.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.ApplicationsReportModel">
+            <summary>
+            The ApplicationsReport Model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ApplicationsReportModel.Application">
+            <summary>
+            Gets or sets the ApplicationModel.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.DataSourceModel">
+            <summary>
+            The DataSource model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.DataSourceModel.Id">
+            <summary>
+            Gets or sets the db Id.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.DataSourceModel.DataSourceName">
+            <summary>
+            Gets or sets the DataSourceName.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.Mapping.MappingProfile">
+            <summary>
+            The mapping profile.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Models.Mapping.MappingProfile.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.ReportsManager.Api.Models.Mapping.MappingProfile"/> class.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.ReportsModel">
+            <summary>
+            The reports model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ReportsModel.RolesIds">
+            <summary>
+            Gets or sets the list of roles
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ReportsModel.ApplicationIds">
+            <summary>
+            Gets or sets the list of applications
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.ReportTypesModel">
+            <summary>
+            Report types model
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ReportTypesModel.Id">
+            <summary>
+            Gets or sets the user id.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ReportTypesModel.Name">
+            <summary>
+            Gets or sets the Report Name.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.ReportTypesModel.IsActive">
+            <summary>
+            Gets or sets the XmlContent.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.RolesModel.Id">
+            <summary>
+            Gets or sets the db Id.
+            </summary>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Models.RolesModel.RoleDescription">
+            <summary>
+            Gets or sets the RoleDescription.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Models.RolesReportModel">
+            <summary>
+            The RolesReport Model
+            </summary>
+        </member>
+        <member name="F:CF.ReportsManager.Api.PredefinedReport.XtraReport1.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.PredefinedReport.XtraReport1.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.PredefinedReport.XtraReport1.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Program">
+            <summary>
+            The program.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Program.Main(System.String[])">
+            <summary>
+            Main function.
+            </summary>
+            <param name="args">The args.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the host builder.
+            </summary>
+            <param name="args">The args.</param>
+            <returns>An IHostBuilder.</returns>
+        </member>
+        <member name="T:CF.ReportsManager.Api.Startup">
+            <summary>
+            The startup class.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.ReportsManager.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.ReportsManager.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureControllerServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services required by controller.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureAutoMapper(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the auto mapper.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureEncryptionProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the encryption provider.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services required to configure.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.ConfigureSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the swagger.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.ReportsManager.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.ReportsManager.Api.Startup},CF.Domain.Core.CFDbContext)">
+            <summary>
+            Configures the.
+            </summary>
+            <param name="app">The application builder.</param>
+            <param name="env">The web host enviornment.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The logger.</param>
+            <param name="context">The database context.</param>
+        </member>
+    </members>
+</doc>

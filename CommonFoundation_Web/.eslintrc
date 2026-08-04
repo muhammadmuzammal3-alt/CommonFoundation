@@ -1,0 +1,58 @@
+{
+  "extends": [
+    "airbnb",
+    "plugin:react-hooks/recommended"
+  ],
+  "parser": "babel-eslint",
+
+  "plugins": [
+    "react"
+  ],
+
+  "env": {
+    "browser": true,
+    "node": true,
+    "mocha": true,
+    "es6": true
+  },
+
+  "rules": {
+    "import/no-cycle":"off",
+    "no-nested-ternary":"off",
+    "react/no-array-index-key": [
+      "off"
+    ],
+    "react/prop-types": 0,
+    "jsx-a11y/anchor-is-valid": [ "off", {
+      "components": [ "Link" ],
+      "specialLink": [ "to", "hrefLeft", "hrefRight","onClick" ],
+      "aspects": [ "invalidHref", "preferButton" ]
+    }],
+    "jsx-a11y/label-has-associated-control": [0, {}],
+    "jsx-a11y/label-has-for": [ "error", {
+      "required": {
+        "some": [ "id" ]
+      }
+    }],
+    
+    "max-len": ["error", {"code": 130, "ignoreRegExpLiterals": true, "tabWidth": 2}],
+    "no-console": [1],
+    "import/prefer-default-export": "off",
+    "linebreak-style": "off",
+    "react/jsx-one-expression-per-line": [0, { "allow": "literal" }],
+    "react/destructuring-assignment": [0, "never"],
+    "camelcase": "off",
+    "no-case-declarations":"off",
+    "react/jsx-filename-extension":"off",
+    "react-hooks/exhaustive-deps": "off",
+    "react-hooks/rules-of-hooks": "off",
+    "quotes": [
+      2,
+      "double",
+      {
+        "avoidEscape": true
+      }
+    ]
+
+  }
+}

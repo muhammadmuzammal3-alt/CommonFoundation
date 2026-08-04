@@ -1,0 +1,4 @@
+export const machineFamiliesConstants = {
+  COMPONENT_NAME: "MACHINE_FAMILIES",
+  MACHINE_FAMILIES_META_DATA: "MACHINE_FAMILIES_META_DATA",
+};

@@ -1,0 +1,533 @@
+import React, { useEffect, useRef, useState } from "react";
+import { connect } from "react-redux";
+import { CSVLink } from "react-csv";
+import { useTranslation } from "react-i18next";
+import { Col, Container, Row, Collapse } from "reactstrap";
+import DailyDispensedPiecesPerDenominationFilter from "./DailyDispensedPiecesPerDenominationFilter";
+import {
+  rowType,
+  filterTypesConstant,
+  filterTypesOPTIONSConstant,
+  dailyDispensedPiecesPerDenominationConstants,
+} from "../../Constants";
+import {
+  fileName,
+  updateObject,
+  exportPdfUtility,
+  allSharedComponents,
+  setColumnPreferencesUtility,
+  initialColumnPreferencesUtility,
+  TSOutputUtility,
+} from "../../../../shared";
+import {
+  SCREENS_IDS,
+  EXPORT_TYPES,
+  GENERIC_CRUD,
+  EXPORT_OPTIONS,
+  SCREEN_ELEMENT_TYPES,
+} from "../../../../system";
+import {
+  systemActions,
+  dailyDispensedPiecesPerDenominationActions,
+} from "../../Redux/Actions";
+
+//You can extract any shared component needed from here.
+const {
+  Toolbar,
+  Protect,
+  ScreenTitle,
+  FilterBanner,
+  ReactDataTable,
+  SelectAllBanner,
+  ExcelLink,
+} = allSharedComponents;
+
+const componentName = "DailyDispensedPiecesPerDenomination";
+
+const { DAILY_DISPENSED_PIECES_PER_DENOMINATION_SCREEN_ID } = SCREENS_IDS;
+const { COMPONENT_NAME } = dailyDispensedPiecesPerDenominationConstants;
+const { RETRIEVE_All } = GENERIC_CRUD;
+
+//Default grid state of Table when we comes on screen.
+const defaultGridState = {
+  index: 1,
+  pageSize: 10,
+  sortBy: null,
+  filterExpression: null,
+};
+
+//Default Filter Parameters.
+const currentDate = new Date().toISOString().slice(0, 10);
+
+const defaultFilterParameters = {
+  date: filterTypesOPTIONSConstant.TODAY,
+  fromDate: currentDate,
+  toDate: currentDate,
+  locationCodes: ["-1"],
+  servicePointCodes: ["-1"],
+  cashOutType: ["-1"],
+};
+
+// You can specify screen configuration here,
+// Means which functionality you need to have on this screen.
+const screenConfiguration = {
+  edit: false,
+  addNew: false,
+  delete: false,
+  filter: true,
+  exportCsv: false,
+  exportPdf: true,
+  pagination: false,
+  exportExcel: true,
+  checkboxColumn: true,
+  serverSideSorting: false,
+  isSorting: false,
+};
+
+const DailyDispensedPiecesPerDenominationPage = (props) => {
+  //Used for translation of key words.
+  const { t } = useTranslation("common");
+
+  //These objects are the mapping of JSON, used by react table to show data.
+  const ColumnHeaders = [
+    {
+      id: "network",
+      Header: "network",
+      accessor: "network",
+      type: filterTypesConstant.TEXT,
+      relational: filterTypesConstant.RELATIONAL,
+    },
+  ];
+
+  const getTrProps = (rowInfo) => {
+    if (rowInfo) {
+      return {
+        style: {
+          backgroundColor:
+            rowInfo.original.rowType === rowType.ONE
+              ? "#f2f4f7"
+              : rowInfo.original.rowType === rowType.TWO
+              ? "#ccc"
+              : "white",
+        },
+      };
+    }
+  };
+
+  //Defualt states initializations
+  const toolbarChild = useRef();
+  const csvLinkRef = useRef();
+  const excelLinkRef = useRef();
+  const [headerExport, setHeaderExport] = useState([]);
+  const [headers, setHeaders] = useState(ColumnHeaders);
+  const [dynamicColumnsHeaders, setDynamicColumnsHeaders] = useState([]);
+  const [collapseState, setCollapseState] = useState(false);
+  const [exportType, setExportType] = useState(EXPORT_TYPES.PDF);
+  const [excelDownloadData, setexcelDownloadData] = useState([]);
+  const [gridState, setgridState] = React.useState(defaultGridState);
+  const [exportOption, setExportOption] = useState(EXPORT_OPTIONS.GRID_DATA);
+  const [defaultParameters, setDefaultParameters] = useState(
+    defaultFilterParameters
+  );
+
+  //Used to toggle Collapse of Filter Component
+  const toggleCollapse = (flag) =>
+    setCollapseState(flag !== undefined ? flag : !collapseState);
+
+  //You can Extract any data OR Function that this component receive as PROPS
+  const {
+    rowData,
+    isExportModalCloseValue,
+    dailyDispensedPiecesPerDenomination: {
+      dynamicColumns,
+      items,
+      numberOfPages,
+      total,
+      allItemsForExport,
+    },
+  } = props;
+
+  // Used to Save New Table Column ORDER and VISIBILITY on server
+  // and update the current table state.
+  const setColumnPreferences = (visibleColumns, changeOrder = false) => {
+    setColumnPreferencesUtility(
+      props.screenPreferences,
+      DAILY_DISPENSED_PIECES_PER_DENOMINATION_SCREEN_ID,
+      props.userId,
+      visibleColumns,
+      ColumnHeaders,
+      changeOrder,
+      setHeaderExport,
+      setHeaders
+    );
+  };
+
+  //Used to Initialize table ORDER and VISIBILITY according to user Preferences
+  useEffect(() => {
+    props.getAllLocations();
+    props.getAllServicePoints();
+    // Set Initial Table Preferences
+    initialColumnPreferencesUtility(
+      props.screenPreferences,
+      DAILY_DISPENSED_PIECES_PER_DENOMINATION_SCREEN_ID,
+      ColumnHeaders,
+      setHeaders
+    );
+    //eslint-disable-next-line
+  }, []);
+
+  //Used to Get data from server according to new filter applied.
+  const filter = (data) => {
+    if (data) {
+      setDefaultParameters(data);
+      props.getAllItems(data);
+    } else {
+      setDefaultParameters(defaultFilterParameters);
+      props.getAllItems(defaultFilterParameters);
+    }
+
+    //Closed filter collapse after filter is applied.
+    if (data) toggleCollapse();
+    else toggleCollapse(false);
+  };
+
+  const fetchData = React.useCallback(
+    ({ pageSize, index, sortBy }) => {
+      // This will get called when the table needs new data
+      // You could fetch your data from literally anywhere,
+      // even a server.
+
+      setgridState((state) =>
+        updateObject(state, {
+          pageSize,
+          index,
+          sortBy,
+          filterExpression: gridState.filterExpression,
+        })
+      );
+
+      props.getAllItems(defaultParameters);
+    }, //eslint-disable-next-line
+    [gridState]
+  );
+
+  //Used to export PDF
+  const exportPdf = (itemsPDF) => {
+    exportPdfUtility(
+      itemsPDF,
+      headerExport,
+      props.filterExpression,
+      componentName
+    );
+  };
+
+  //Used to export EXCEL
+  const exportExcel = () => {
+    setTimeout(() => {
+      const options = excelLinkRef.current.workbookOptions();
+      const rows = options.sheets[0].rows;
+      const data = excelLinkRef.current.props.data;
+      rows.forEach((row, index) => {
+        if (row.type === "data") {
+          if (data[index - 1].rowType !== 0) {
+            row.cells.forEach((cell) => {
+              cell.background = "#eeeeee";
+            });
+          }
+        }
+      });
+      excelLinkRef.current.save(options);
+    }, 1000);
+    toolbarChild.current.closeExportModal();
+  };
+
+  //Used to export CSV
+  const exportCSV = () => {
+    setTimeout(() => {
+      csvLinkRef.current.link.click();
+    }, 1000);
+    toolbarChild.current.closeExportModal();
+  };
+
+  //Used to Export data according to selected option.
+  const exportData = (exportType, exportOption, selectedRows) => {
+    setExportType(exportType); //PDF or EXCEL
+    setExportOption(exportOption); // Grid data OR all data OR slected rows
+
+    //Excel case
+    if (exportType === EXPORT_TYPES.EXCEL) {
+      //Grid data
+      if (exportOption === EXPORT_OPTIONS.GRID_DATA) {
+        setexcelDownloadData(items);
+        exportExcel();
+        //All data
+      } else if (exportOption === EXPORT_OPTIONS.ALL_DATA) {
+        props.getAllItemsForExport(defaultParameters);
+        //Selected Rows
+      } else if (exportOption === EXPORT_OPTIONS.SELECTED_ROWS) {
+        if (props.everythingSelected) {
+          props.getAllItemsForExport(defaultParameters);
+        } else if (selectedRows.length > 0) {
+          setexcelDownloadData(selectedRows);
+          exportExcel();
+        }
+      }
+    }
+    //CSV case
+    else if (exportType === EXPORT_TYPES.CSV) {
+      //Grid data
+      if (exportOption === EXPORT_OPTIONS.GRID_DATA) {
+        setexcelDownloadData(items);
+        exportCSV();
+        //All data
+      } else if (exportOption === EXPORT_OPTIONS.ALL_DATA) {
+        props.getAllItemsForExport(defaultParameters);
+        //Selected Rows
+      } else if (exportOption === EXPORT_OPTIONS.SELECTED_ROWS) {
+        if (props.everythingSelected) {
+          props.getAllItemsForExport(defaultParameters);
+        } else if (selectedRows.length > 0) {
+          setexcelDownloadData(selectedRows);
+          exportCSV();
+        }
+      }
+    }
+    //PDF case
+    else if (exportType === EXPORT_TYPES.PDF) {
+      //Grid data
+      if (exportOption === EXPORT_OPTIONS.GRID_DATA) {
+        exportPdf(items);
+        //All data
+      } else if (exportOption === EXPORT_OPTIONS.ALL_DATA) {
+        props.getAllItemsForExport(defaultParameters);
+        //Selected rows
+      } else if (exportOption === EXPORT_OPTIONS.SELECTED_ROWS) {
+        if (props.everythingSelected) {
+          props.getAllItemsForExport(defaultParameters);
+        } else if (selectedRows.length > 0) {
+          exportPdf(selectedRows);
+        }
+      }
+    }
+    const dataToSend = {
+      screenName: componentName,
+      filterExpression:
+        gridState.filterExpression === null
+          ? "aXNBY3RpdmU9PXRydWU="
+          : gridState.filterExpression,
+    };
+
+    props.setExportAudit(dataToSend); //Used to LOG export in audit.
+  };
+
+  //Whenever user select to export all data and we get updated data from server
+  //then this useEffect export corresponding selected option with all data.
+  useEffect(() => {
+    if (allItemsForExport.length) {
+      if (
+        (exportType === EXPORT_TYPES.EXCEL &&
+          exportOption === EXPORT_OPTIONS.ALL_DATA) ||
+        (exportType === EXPORT_TYPES.EXCEL &&
+          exportOption === EXPORT_OPTIONS.GRID_DATA)
+      ) {
+        setexcelDownloadData([...allItemsForExport]);
+        exportExcel();
+      } else if (
+        (exportType === EXPORT_TYPES.PDF &&
+          exportOption === EXPORT_OPTIONS.ALL_DATA) ||
+        (exportType === EXPORT_TYPES.PDF &&
+          exportOption === EXPORT_OPTIONS.GRID_DATA)
+      ) {
+        exportPdf([...allItemsForExport]);
+      } else if (
+        (exportType === EXPORT_TYPES.CSV &&
+          exportOption === EXPORT_OPTIONS.ALL_DATA) ||
+        (exportType === EXPORT_TYPES.CSV &&
+          exportOption === EXPORT_OPTIONS.GRID_DATA)
+      ) {
+        setexcelDownloadData([...allItemsForExport]);
+        exportCSV();
+      }
+
+      props.resetAllExportItems();
+    }
+    //eslint-disable-next-line
+  }, [allItemsForExport]);
+
+  //Used to update export headers whenever use changes
+  //Table columns ORDER or VISIBILITY
+  useEffect(() => {
+    const exportArr = [];
+    // this useeffect for exporting of dynamic columns
+    const columns = [...headers, ...dynamicColumnsHeaders];
+    columns.forEach((h) =>
+      exportArr.push({ label: t(h.Header), key: h.accessor })
+    );
+
+    setHeaderExport(exportArr);
+    //eslint-disable-next-line
+  }, [headers, dynamicColumnsHeaders]);
+
+  //Used to close Export Modal.
+  useEffect(() => {
+    if (!isExportModalCloseValue) {
+      toolbarChild.current.closeExportModal();
+      props.isExportModalClose(true);
+    }
+    //eslint-disable-next-line
+  }, [isExportModalCloseValue]);
+
+  //Whenever user double click on table row this useEffect update the form with
+  //selected row data and open the modal in readonly state and if screen does not
+  //have modal form just empty data row in redux.
+  useEffect(() => {
+    if (rowData !== null) {
+      props.setRowData(null);
+    }
+    //eslint-disable-next-line
+  }, [rowData]);
+
+  useEffect(() => {
+    if (dynamicColumns) {
+      setDynamicColumnsHeaders(uniqueColumns());
+    }
+    // eslint-disable-next-line
+  }, [dynamicColumns]);
+
+  const uniqueColumns = () => {
+    let dynamicCol = [];
+
+    if (dynamicColumns.length > 0) {
+      dynamicColumns.forEach((column) => {
+        dynamicCol.push({
+          id: `denominationItems.${column.columnAssessor}`,
+          Header: `${column.columnName} €`,
+          accessor: `denominationItems.${column.columnAssessor}`,
+          Cell: ({ value }) => {
+            return value !== undefined ? `${TSOutputUtility(value)}` : "0";
+          },
+        });
+      });
+    }
+    return dynamicCol;
+  };
+
+  return (
+    <Container>
+      <Row>
+        <Col lg={6}>
+          <ScreenTitle
+            type={RETRIEVE_All}
+            componentName={COMPONENT_NAME}
+            componentTitle={"daily_dispensed_pieces_per_denomination"}
+          />
+        </Col>
+        <Col lg={6}>
+          <Toolbar
+            total={total}
+            ref={toolbarChild}
+            exportData={exportData}
+            ColumnHeaders={ColumnHeaders}
+            toggleCollapse={toggleCollapse}
+            screenConfiguration={screenConfiguration}
+            setColumnPreferences={setColumnPreferences}
+          />
+        </Col>
+      </Row>
+      <Row>
+        <Col md={12} lg={12}>
+          <div className="collapse__wrapper with-shadow" dir="ltr">
+            <Collapse isOpen={collapseState} className="collapse__content">
+              {" "}
+              <DailyDispensedPiecesPerDenominationFilter
+                filter={filter}
+                headers={headers}
+                defaultParameters={defaultParameters}
+                setDefaultParameters={setDefaultParameters}
+              />
+              <hr />
+            </Collapse>
+          </div>
+        </Col>
+      </Row>
+      <FilterBanner />
+      <SelectAllBanner
+        currentPageItemCount={
+          props.dailyDispensedPiecesPerDenomination.itemCountInCurrentPage
+        }
+        total={props.dailyDispensedPiecesPerDenomination.total}
+      />
+      <Row>
+        <Col md={12} lg={12}>
+          <Protect itemType={SCREEN_ELEMENT_TYPES.TABLE} itemName="grid">
+            <ReactDataTable
+              items={items}
+              total={total}
+              fetchData={fetchData}
+              headers={[...headers, ...dynamicColumnsHeaders]}
+              pageCount={numberOfPages}
+              screenConfiguration={screenConfiguration}
+              setColumnPreferences={setColumnPreferences}
+              getTrProps={getTrProps}
+              isSorting
+            />
+          </Protect>
+        </Col>
+      </Row>
+      <ExcelLink
+        data={excelDownloadData}
+        headers={headerExport}
+        filename={`${fileName(componentName)}`}
+        exportRef={excelLinkRef}
+        target="_blank"
+      />
+      <CSVLink
+        data={excelDownloadData}
+        headers={headerExport}
+        filename={`${fileName(componentName)}.csv`}
+        className="hidden"
+        ref={csvLinkRef}
+        target="_blank"
+      />
+    </Container>
+  );
+};
+
+// Mapping the component's props to the reducer's state
+const mapStateToProps = (state) => ({
+  rowData: state.system.rowData,
+  userId: state.authentication.userId,
+  dailyDispensedPiecesPerDenomination:
+    state.dailyDispensedPiecesPerDenomination,
+  filterExpression: state.system.filterExpression,
+  screenPreferences: state.system.columnPreferences,
+  everythingSelected: state.system.everythingSelected,
+  isExportModalCloseValue: state.system.isExportModalClose,
+});
+
+// Mapping the component's props to the related actions
+const mapDispatchToProps = (dispatch) => ({
+  resetAllExportItems: () =>
+    dispatch(dailyDispensedPiecesPerDenominationActions.resetAllExportItems()),
+  getAllItems: (data) =>
+    dispatch(dailyDispensedPiecesPerDenominationActions.getAllItems(data)),
+  getAllItemsForExport: (data) =>
+    dispatch(
+      dailyDispensedPiecesPerDenominationActions.getAllItemsForExport(data)
+    ),
+  getAllLocations: () =>
+    dispatch(dailyDispensedPiecesPerDenominationActions.getAllLocations()),
+  getAllServicePoints: () =>
+    dispatch(dailyDispensedPiecesPerDenominationActions.getAllServicePoints()),
+
+  setRowData: (rowData) => dispatch(systemActions.setRowData(rowData)),
+  setExportAudit: (data) => dispatch(systemActions.setExportAudit(data)),
+  isExportModalClose: (flag) =>
+    dispatch(systemActions.isExportModalClose(flag)),
+});
+
+// mapping action and store the function via props
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(DailyDispensedPiecesPerDenominationPage);

@@ -1,0 +1,2775 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.Auth.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.Auth.Api.Controllers.v1.AuthController">
+            <summary>
+            The authentication controller.
+            This controller is responsible for authenticating a user and if authenticated returns JWT token for corresponding api calls.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.AuthController.#ctor(CF.Auth.Api.Services.IAuthService,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Controllers.v1.AuthController},CF.Auth.Api.Services.IPrivilegesService,CF.Auth.Api.Services.IJWTTokenService,CF.Auth.Api.Services.VerifyUser.IUserVerificationService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.AuthController"/> class.
+            </summary>
+            <param name="authService">The auth service.</param>
+            <param name="logger">The logger.</param>
+            <param name="privilegesService">The privileges service.</param>
+            <param name="tokenService">The Jwt token service.</param>
+            <param name="verifyUser">User verification service.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.AuthController.Login(CF.Auth.Api.Models.LoginModel)">
+            <summary>
+            Authenticate the user and generates JWT token.
+            </summary>
+            <returns>User login result.</returns>
+            <response code="200">JWT token and user Object</response>
+            <response code="404">Error in case the user was not found.</response>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.AuthController.GetUserLoginResult(CF.Domain.Core.Entities.UserEntity)">
+            <summary>
+            Gets the user login result.
+            </summary>
+            <param name="user">The user object.</param>
+            <returns>User model and jwt token as anonymous object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.AuthController.VerifyEmail(CF.Auth.Api.Models.VerifyEmailModel)">
+            <summary>
+            Verifies the email of registered user (new user or email changed).
+            </summary>
+            <param name="model">The model containing user identity, token and code.</param>
+            <returns>Returns user login result if email is verified successfully.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.AuthController.ForgotPassword(CF.Auth.Api.Models.ForgotPasswordModel)">
+            <summary>
+            Verifies the password reset token of the user.
+            </summary>
+            <param name="model">The model containing user identity, token and code.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.ColPreferencesController">
+            <summary>
+            The column preferences controller.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPreferencesController.#ctor(CF.Auth.Api.Services.ColPreference.IColPreferenceService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.ColPreferencesController"/> class.
+            </summary>
+            <param name="service">The col preferences service</param>       
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPreferencesController.PostVisibility(System.Int32,CF.Shared.Models.Privileges.ColumnsModel)">
+            <summary>
+            Post visibility of columns.
+            </summary>
+            <param name="userId">The id of the user for which column visibility is being set.</param>
+            <param name="model">The screen column model containing list of column names.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPreferencesController.PostOrdering(System.Int32,CF.Shared.Models.Privileges.ColumnsModel)">
+            <summary>
+            Post ordering of screen columns.
+            </summary>
+            <param name="userId">The id of the user for which column visibility is being set.</param>
+            <param name="model">The screen column model.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPreferencesController.GetVisible(System.Int32)">
+            <summary>
+            Gets all screen columns of the specified user, in the order, in which they were set by the user.
+            </summary>
+            <param name="userId">The id of the user.</param>
+            <returns>List of columns in user defined order.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPreferencesController.GetVisible(System.Int32,System.Int32)">
+            <summary>
+            Gets all screen columns of the specified user of the specified screen, in the order, in which they were set by the user.
+            </summary>
+            <param name="userId">The id of the user.</param>
+            <param name="screenId">The id of the screen.</param>
+            <returns>List of columns in user defined order.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.ColPrivilegesController">
+            <summary>
+            The column privileges controller.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPrivilegesController.#ctor(CF.Auth.Api.Services.ColPrivileges.IColPrivilegesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.ColPrivilegesController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPrivilegesController.Post(CF.Auth.Api.Models.WriteColPrivilegesModel)">
+            <summary>
+            Updates the column privileges.
+            </summary>
+            <returns>An IActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ColPrivilegesController.GetByRoleAndScreenId(System.Int32,System.Int32)">
+            <summary>
+            Gets the column privileges by role id and screen id.
+            </summary>
+            <param name="roleId">The role id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A list of column privileges.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.ScreenPreferencesController">
+            <summary>
+            The column preferences controller.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ScreenPreferencesController.#ctor(CF.Auth.Api.Services.IScreenPreferencesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.ScreenPreferencesController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ScreenPreferencesController.AddScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ScreenPreferencesController.GetAllPreferences(System.Int32)">
+            <summary>
+            Gets all the preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>A Task of action result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ScreenPreferencesController.RemoveScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.ScreenPreferencesController.AddScreenPageSizePreferences(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Adds the screen page size preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <param name="pageSize"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.UserDetailController">
+            <summary>
+            The authentication controller.
+            This controller is responsible for getting User details.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserDetailController.#ctor(CF.Auth.Api.Services.UserDetail.IUserDetailService,Microsoft.Extensions.Options.IOptions{CF.Auth.Api.Models.PasswordAuthentication})">
+            <summary>
+            Constructs user details service
+            </summary>
+            <param name="service"></param>
+            <param name="options"></param>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserDetailController.GetUserDetail">
+            <summary>
+            GetUserDetail
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserDetailController.GetTranslations">
+            <summary>
+            GetTranslations
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.UserReportsController">
+            <summary>
+            The UserReports Controller.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserReportsController.#ctor(Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Controllers.v1.UserReportsController},CF.Auth.Api.Services.IPrivilegesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.UserReportsController"/> class.
+            </summary>
+            <param name="logger">The logger.</param>
+            <param name="privilegesService">The privileges service.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserReportsController.Get(System.Int32)">
+            <summary>
+            Gets the entity list.
+            </summary>
+            <param name="userId">The id of the user.</param>
+            <returns>list of admin reports Model.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Controllers.v1.UserTypesController">
+            <summary>
+            The User Types Controller.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserTypesController.#ctor(CF.Auth.Api.Services.UserTypes.IUserTypesService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Controllers.v1.UserTypesController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserTypesController.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get all user types with pagination.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserTypesController.GetActive">
+            <summary>
+            Get all active user types.
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Controllers.v1.UserTypesController.Get(System.Int32)">
+            <summary>
+            Gets the user type.
+            </summary>
+            <param name="id">The id of the required user type.</param>
+            <returns>The user type model.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Helpers.PasswordGenerator">
+            <summary>
+            The password generator.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Helpers.PasswordGenerator.GenerateRandomPassword(Microsoft.AspNetCore.Identity.PasswordOptions)">
+            <summary>
+            Generates a Random Password, respecting the given strength requirements.
+            </summary>
+            <param name="opts">A valid PasswordOptions object containing the password strength requirements.</param>
+            <returns>A random password</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Helpers.PreferencesHelper">
+            <summary>
+            The column preferences helper class.
+            Will be used to insert default preferences for a new user.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Helpers.PreferencesHelper.#ctor(CF.Domain.Core.CFDbContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Helpers.PreferencesHelper"/> class.
+            </summary>
+            <param name="context">The context.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Helpers.PreferencesHelper.SetDefaultAsync(System.Int32,System.String)">
+            <summary>
+            Sets the default column preferences for newly added user.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="userName">The current logged in user name.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Models.AllPrivilegesModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.AllPrivilegesModel.Id">
+            <summary>
+            Gets or sets the Id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.AllPrivilegesModel.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.AllPrivilegesModel.Screens">
+            <summary>
+            All screens of application.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.WriteColPrivilegesModel">
+            <summary>
+            Write Column privileges Model used for post request.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.WriteColPrivilegesModel.RoleId">
+            <summary>
+            Gets or sets the role id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.WriteColPrivilegesModel.ScreenId">
+            <summary>
+            Gets or sets the screen id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.WriteColPrivilegesModel.ColumnIds">
+            <summary>
+            Gets or sets the column ids.
+            Column ids in the list will be assigned to role, id of which is provided in RoleId property
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.ForgotPasswordModel">
+            <summary>
+            The forgot password Model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.ForgotPasswordModel.Email">
+            <summary>
+            Gets or sets the email.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.LoginModel">
+            <summary>
+            To encapsulate UserName and Password fields
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.LoginModel.UserName">
+            <summary>
+            Gets or sets the user name.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.LoginModel.Password">
+            <summary>
+            Gets or sets the password.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.Mapping.MappingProfile">
+            <summary>
+            The mapping profile.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Models.Mapping.MappingProfile.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Models.Mapping.MappingProfile"/> class.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.PasswordAuthentication">
+            <summary>
+            Password AuthenticationModel
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.PasswordAuthentication.IsView">
+            <summary>
+            Is View
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.PasswordAuthentication.WrongAttempt">
+            <summary>
+            Wrong Attempt
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.RegistrationModel">
+            <summary>
+            The RegistrationModel to encapsulate UserName, Email and Password fields
+            the purpose of this class is to gather the information from the user during the registration Use case
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.RegistrationModel.UserName">
+            <summary>
+            Gets or sets the user name.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.RegistrationModel.Email">
+            <summary>
+            Gets or sets the email.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.RegistrationModel.Password">
+            <summary>
+            Gets or sets the password.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.ScreenElementModel">
+            <summary>
+            The screen element Model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.ScreenElementModel.Id">
+            <summary>
+            Gets or sets the screen element Id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.ScreenElementModel.ScreenId">
+            <summary>
+            Gets or sets the screen id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.ScreenElementModel.ScreenElementName">
+            <summary>
+            Gets or sets the Screen Element Name.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserBulkUpdateModel">
+            <summary>
+            The user bulk update Model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserBulkUpdateModel.UserIds">
+            <summary>
+            Gets or sets the list of user ids required to be updated.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserBulkUpdateModelBase">
+            <summary>
+            The user bulk update Model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserBulkUpdateModelBase.UserTypeId">
+            <summary>
+            Gets or sets the user type id.
+            Can be omitted or set to null, if not required to update.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserBulkUpdateModelBase.OrganizationId">
+            <summary>
+            Gets or sets the organization id.
+            Can be omitted or set to null, if not required to update.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserBulkUpdateModelBase.UserGroupId">
+            <summary>
+            Gets or sets the user group id.
+            Can be omitted or set to null, if not required to update.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserCredentialsModel">
+            <summary>
+            The user credentials update Model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserCredentialsModel.Id">
+            <summary>
+            Gets or sets the user id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserCredentialsModel.UserName">
+            <summary>
+            Gets or sets the user name.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserCredentialsModel.Password">
+            <summary>
+            Gets or sets the password.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserLoginResultModel">
+            <summary>
+            The user login result.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserLoginResultModel.Message">
+            <summary>
+            Gets or sets the message.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserRegistrationResultModel">
+            <summary>
+            The user registration result.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserRegistrationResultModel.IdentityResult">
+            <summary>
+            Gets or sets the identity result.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserRegistrationResultModel.User">
+            <summary>
+            Gets or sets the created user.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserRegistrationResultModel.Error">
+            <summary>
+            Gets or sets the error.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.UserScreenPreferenceModel">
+            <summary>
+            The user screen preferences model.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserScreenPreferenceModel.UserId">
+            <summary>
+            Gets or sets the user id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.UserScreenPreferenceModel.ScreenId">
+            <summary>
+            Gets or sets the screen id.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Models.VerifyEmailModel">
+            <summary>
+            The verify email Model.
+            The properties in following Model are generated and appended as a query string parameter link to the URL,
+            which is sent to user's email address, when reqeusted.
+            Email verification is sent when new user is created or its email address is changed.
+            Password reset link is sent when user forgots its password and wants to reset it.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.VerifyEmailModel.Flag">
+            <summary>
+            Gets or sets the flag.
+            Flag = 0 means model contains code / token for email verification.
+            Flag = 1 means model contains code / token for password reset.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.VerifyEmailModel.UserId">
+            <summary>
+            Gets or sets the asp.net user id.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.VerifyEmailModel.Token">
+            <summary>
+            Gets or sets the token generated for verification.
+            In case of email verification, email confirmation token is generated using microsoft identity framework. 
+            In case of password reset, password reset token is generated using microsoft identity framework.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.VerifyEmailModel.Email">
+            <summary>
+            Gets or sets the email address.
+            This is required to check if email address is not changed in between subsequent requests.
+            If email address is changed after link is generated, verification will fail.
+            </summary>
+        </member>
+        <member name="P:CF.Auth.Api.Models.VerifyEmailModel.TTL">
+            <summary>
+            Gets or sets the time to live.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Program">
+            <summary>
+            The entry point for the AuthAPI
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Program.Main(System.String[])">
+            <summary>
+            Main Method.
+            </summary>
+            <param name="args">Command Line args</param>
+        </member>
+        <member name="M:CF.Auth.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the web host based on the Startup class.
+            </summary>
+            <param name="args">Command Line args</param>
+            <returns>WebHostBuilder based on Startup.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IAuthService">
+            <summary>
+            Interface for authentication service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IAuthService.ValidateUser(CF.Auth.Api.Models.LoginModel)">
+            <summary>
+            Validates the user.
+            </summary>
+            <param name="loginModel">The login Model.</param>
+            <returns>User login result containing appropriate message if login failed.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IAuthService.RegisterUser(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Registers the user.
+            </summary>
+            <param name="registrationModel">The registration Model.</param>
+            <returns>A thread task to return the MS identity result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IAuthService.UpdateUser(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Updates the user.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IAuthService.UpdateUserCredentials(CF.Auth.Api.Models.UserCredentialsModel)">
+            <summary>
+            Updates the user credentials.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.AuthService">
+            <summary>
+            The auth service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Identity.SignInManager{CF.Domain.Core.Entities.UserAuthEntity},Microsoft.AspNetCore.Identity.UserManager{CF.Domain.Core.Entities.UserAuthEntity},CF.Domain.Core.CFDbContext,AutoMapper.IMapper,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.impl.AuthService},CF.Auth.Api.Services.VerifyUser.IUserVerificationService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.AuthService"/> class.
+            </summary>
+            <param name="config">The config object to be Injected via IOC</param>
+            <param name="signInManager">User sign in manager</param>
+            <param name="userManager">The identity user manager.</param>
+            <param name="context">The authorization database context.</param>
+            <param name="mapper">The mapper.</param>
+            <param name="sender">The Event Sender.</param>
+            <param name="httpContext">The current Http context.</param>
+            <param name="logger">Logs information and errors.</param>
+            <param name="verifyUser">User verification service.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.ValidateUser(CF.Auth.Api.Models.LoginModel)">
+            <summary>
+            Validates the user in the identity store
+            </summary>
+            <param name="loginModel">The loginModel.</param>
+            <returns>Identity User</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.ValidateActiveDirectoryUser(CF.Auth.Api.Models.LoginModel)">
+            <summary>
+            Validates the active directory user.
+            </summary>
+            <param name="loginModel">The login model.</param>
+            <returns>An UserLoginResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.GetADIntegrationEnabled">
+            <summary>
+            Gets the active directory integration enabled or not.
+            </summary>
+            <returns>A bool.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.GetActiveDirectoryUserFromDatabase(System.String,System.String)">
+            <summary>
+            Gets the active directory user from database.
+            </summary>
+            <param name="userName">The user name.</param>
+            <param name="emailAddress">The email address.</param>
+            <returns>A Domain.Core.Entities.User.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.IsUserInActiveDirectory(System.String)">
+            <summary>
+            Checks if the user is in active directory.
+            </summary>
+            <param name="userName">The user name.</param>
+            <returns>Returns true if user is in active directory or returns false.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.GetDomainName">
+            <summary>
+            Gets the domain name.
+            </summary>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.GetContextType">
+            <summary>
+            Gets the directory services context type.
+            </summary>
+            <returns>A ContextType.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.RegisterUser(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Registers the user in the identity store.
+            </summary>
+            <param name="registrationModel">The registrationModel to encapsulate username, password, email.</param>
+            <returns>Identity result created by the user manager.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.AddUserRolesAndGroups(System.Int32,System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Adds the user roles and user groups after removing existing roles and groups.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="roleIds">The role ids.</param>
+            <param name="userGroupIds">The user group ids.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.UpdateUser(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Registers the user in the identity store.
+            </summary>
+            <param name="model">The user read model to update user.</param>
+            <returns>Identity result created by the user manager.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.AuthService.UpdateUserCredentials(CF.Auth.Api.Models.UserCredentialsModel)">
+            <summary>
+            Updates the user credentials.
+            </summary>
+            <param name="model">The user credentials model.</param>
+            <returns>User registration result.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.JWTTokenService">
+            <summary>
+            The jwt token service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.JWTTokenService.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.AuthService"/> class.
+            </summary>
+            <param name="config">The config object to be Injected via IOC</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.JWTTokenService.GenerateJWTToken(CF.Domain.Core.Entities.UserEntity,System.Collections.Generic.List{System.String})">
+            <summary>
+            Generates the JWT token.
+            </summary>
+            <param name="userInfo">The user info.</param>
+            <param name="allowedScreensList">The allowed screens list.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber">
+            <summary>
+            The custom identity error describer.
+            Following error describer will be used to return identity errors as message keys.
+            These keys will be used by front end to translate errors in different languages.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.DefaultError">
+            <summary>
+            Default error.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.ConcurrencyFailure">
+            <summary>
+            Concurrencie failure.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordMismatch">
+            <summary>
+            Password mismatch error.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.InvalidToken">
+            <summary>
+            Invalid token.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.LoginAlreadyAssociated">
+            <summary>
+            Login already associated.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.InvalidUserName(System.String)">
+            <summary>
+            Invalid user name.
+            </summary>
+            <param name="userName">The user name.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.InvalidEmail(System.String)">
+            <summary>
+            Invalid email.
+            </summary>
+            <param name="email">The email.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.DuplicateUserName(System.String)">
+            <summary>
+            Duplicate user name.
+            </summary>
+            <param name="userName">The user name.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.DuplicateEmail(System.String)">
+            <summary>
+            Duplicate email.
+            </summary>
+            <param name="email">The email.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.InvalidRoleName(System.String)">
+            <summary>
+            Invalid role name.
+            </summary>
+            <param name="role">The role.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.DuplicateRoleName(System.String)">
+            <summary>
+            Duplicate role name.
+            </summary>
+            <param name="role">The role.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.UserAlreadyHasPassword">
+            <summary>
+            User already has password.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.UserLockoutNotEnabled">
+            <summary>
+            User lockout not enabled.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.UserAlreadyInRole(System.String)">
+            <summary>
+            User already in role.
+            </summary>
+            <param name="role">The role.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.UserNotInRole(System.String)">
+            <summary>
+            User not in role.
+            </summary>
+            <param name="role">The role.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordTooShort(System.Int32)">
+            <summary>
+            Password too short.
+            </summary>
+            <param name="length">The length.</param>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordRequiresNonAlphanumeric">
+            <summary>
+            Password requires non alphanumeric.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordRequiresDigit">
+            <summary>
+            Password requires digit.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordRequiresLower">
+            <summary>
+            Password requires lower.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.CustomIdentityErrorDescriber.PasswordRequiresUpper">
+            <summary>
+            Password requires upper.
+            </summary>
+            <returns>An IdentityError.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.PrivilegesMergeFactory">
+            <summary>
+            Multiple Similar privileges merge factory.
+            This factory class will merge privileges and returns distinct privileges based on the best available
+            privilege setting.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesMergeFactory.Add(CF.Shared.Models.Privileges.RoleScreenModel)">
+            <summary>
+            Adds the role screen model to list
+            </summary>
+            <param name="model">The model.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesMergeFactory.GetMerged">
+            <summary>
+            Gets the merged role screen model list.
+            </summary>
+            <returns>A list of RoleScreenModelS.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesMergeFactory.MergeIdentical(System.Collections.Generic.List{CF.Shared.Models.Privileges.RoleScreenModel})">
+            <summary>
+            Merges the identical role screen models.
+            </summary>
+            <param name="list">The list.</param>
+            <returns>A RoleScreenModel.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesMergeFactory.GetBestScreenPrivilige(System.Int32,System.Int32)">
+            <summary>
+            Gets the best screen privilige.
+            </summary>
+            <param name="p1">The first privilige value.</param>
+            <param name="p2">The second privilge value.</param>
+            <returns>Privilige as int.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesMergeFactory.GetBestElementPrivilige(System.Int32,System.Int32)">
+            <summary>
+            Gets the best element privilige.
+            </summary>
+            <param name="p1">The first privilige value.</param>
+            <param name="p2">The second privilge value.</param>
+            <returns>Privilige as int.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.PrivilegesModelFactory">
+            <summary>
+            Factory class to build respective Model counterparts.
+            Required due to some special cases.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.#ctor(AutoMapper.IMapper)">
+            <summary>
+            Constructor for PrivilegesModelFactory.
+            </summary>
+            <param name="mapper">IMapper interface to convert passed object using AutoMaper, if required.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.Build">
+            <summary>
+            Builds default UserReadPrivilegesModel w/out Domain.Core.Entities.User.
+            </summary>
+            <returns>Created UserReadPrivilegesModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.GetUserReport(CF.Domain.Core.Entities.UserEntity)">
+            <summary>
+            Builds UserReadPrivilegesModel from Domain.Core.Entities.User.
+            </summary>
+            <param name="user">The User Model to build from.</param>
+            <returns>Created UserReadPrivilegesModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.Build(CF.Domain.Core.Entities.UserEntity)">
+            <summary>
+            Builds UserReadPrivilegesModel from Domain.Core.Entities.User.
+            </summary>
+            <param name="user">The User Model to build from.</param>
+            <returns>Created UserReadPrivilegesModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.AddUserPreferredMenus(CF.Domain.Core.Entities.UserEntity,CF.Shared.Models.Privileges.UserReadPrivilegesModel)">
+            <summary>
+            Adds the user preferred menus.
+            </summary>
+            <param name="user">The user.</param>
+            <param name="model">The model.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.Build(CF.Domain.Core.Entities.RoleScreenEntity)">
+            <summary>
+            Builds RoleScreenModel from RoleScreen object.
+            </summary>
+            <param name="roleScreen">The RoleScreen Model to build from.</param>
+            <returns>Created RoleScreenModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.Build(CF.Domain.Core.Entities.ApplicationReportEntity)">
+            <summary>
+            Builds AdminReportsModel from RolesReportEntity object.
+            </summary>
+            <param name="element">The AdminReportsModel Model to build from.</param>
+            <returns>Created AdminReportsModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesModelFactory.Build(CF.Domain.Core.Entities.RoleScreenElementEntity)">
+            <summary>
+            Builds RoleScreenElementModel from RoleScreenElement object.
+            </summary>
+            <param name="element">The RoleScreenElement Model to build from.</param>
+            <returns>Created RoleScreenElementModel object</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.PrivilegesService">
+            <summary>
+            The privileges service.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.PrivilegesService"/> class.
+            </summary>
+            <param name="context">The database context.</param>
+            <param name="mapper">The auto mapper.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesService.GetUserPrivilegesReports(System.Int32)">
+            <summary>
+            Gets the user privileges Model asynchronously.
+            Adds user's screen and screen element privileges in Model.
+            Adds user's column privileges and preferences in Model.
+            </summary>
+            <param name="userId">The user id for privileges are required.</param>
+            <returns>An UserReadPrivilegesModel object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesService.GetUserPrivilegesAsync(System.Int32)">
+            <summary>
+            Gets the user privileges Model asynchronously.
+            Adds user's screen and screen element privileges in Model.
+            Adds user's column privileges and preferences in Model.
+            </summary>
+            <param name="userId">The user id for privileges are required.</param>
+            <returns>An UserReadPrivilegesModel object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesService.AddModulesAndApplicationsAsync(CF.Shared.Models.Privileges.UserReadPrivilegesModel)">
+            <summary>
+            Adds the modules and applications async.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.PrivilegesService.AddColumnPrivilegesAndPreferencesAsync(CF.Shared.Models.Privileges.UserReadPrivilegesModel)">
+            <summary>
+            Adds the column privileges and preferences asynchronously in the requested model.
+            </summary>
+            <param name="userModel">The UserReadPrivilegesModel object in which column privileges and preferences needs to be added.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.RolesService">
+            <summary>
+            The Role Service service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.User.Api.Controllers.v1.UsersController},Microsoft.AspNetCore.Http.IHttpContextAccessor,CF.EventBus.RabbitMQ.Sender.IEventSender)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.RolesService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="mapper">The mapper.</param>
+            <param name="logger">The logger.</param>
+            <param name="httpContext"></param>
+            <param name="sender">The Event Sender.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the list of roles, on the basis of filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A list of RoleModel.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.GetActive">
+            <summary>
+            Get all active roles.
+            </summary>
+            <returns>A list of roles model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.GetRole(System.Int32)">
+            <summary>
+            Gets the role by its id.
+            </summary>
+            <param name="id">The id of the required role.</param>
+            <returns>A role model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.PutRole(System.Int32,CF.Shared.Models.Privileges.RoleModel)">
+            <summary>
+            Updates the role.
+            </summary>
+            <param name="id">The id of the role that needs to be updated.</param>
+            <param name="roleModel">The role Model.</param>
+            <returns>An object of role model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.PostRole(CF.Shared.Models.Privileges.RoleBaseModel)">
+            <summary>
+            Creates the role.
+            </summary>
+            <param name="roleModel">The roleModel object.</param>
+            <returns>An object of role model with newly created id.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.DeleteRole(System.Int32)">
+            <summary>
+            Deletes the role.
+            </summary>
+            <param name="id">The id of the role that needs to be deleted.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple roles by their ids.
+            </summary>
+            <param name="model">The model containing ids of the roles.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all roles with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params containing filter expression.</param>
+            <returns>A delete response containing list of ids of roles deleted.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.MultiDelete(System.Int32,System.Collections.Generic.List{CF.Domain.Core.Entities.RoleEntity})">
+            <summary>
+            Gets the delete response.
+            </summary>
+            <param name="total">The total items required to be deleted.</param>
+            <param name="list">The list of items to be deleted.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.RolesService.AddAllowedApplicationIds(System.Int32,System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Add Application ids in mapping table
+            </summary>
+            <param name="roleId"></param>
+            <param name="applicationIds"></param>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.ScreenPreferencesService">
+            <summary>
+            The Screen Preferences service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.ScreenPreferencesService.#ctor(CF.Domain.Core.CFDbContext,Microsoft.AspNetCore.Http.IHttpContextAccessor,CF.EventBus.RabbitMQ.Sender.IEventSender,AutoMapper.IMapper)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.ScreenPreferencesService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="httpContext"></param>
+            <param name="sender">The Event Sender.</param>
+            <param name="mapper">The auto mapper.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.ScreenPreferencesService.AddScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.ScreenPreferencesService.GetAllPreferences(System.Int32)">
+            <summary>
+            Gets all the preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>A Task of action result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.ScreenPreferencesService.RemoveScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.ScreenPreferencesService.AddScreenPageSizePreferences(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <param name="pageSize"></param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.impl.UserGroupsService">
+            <summary>
+            The User Group service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.impl.UserGroupsService},Microsoft.AspNetCore.Http.IHttpContextAccessor,CF.EventBus.RabbitMQ.Sender.IEventSender)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.impl.UserGroupsService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="mapper">The mapper.</param>
+            <param name="logger">The logger.</param>
+            <param name="httpContext"></param>
+            <param name="sender">The sender.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets all user groups w.r.t to criteria provided in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters object.</param>
+            <returns>The result containing list of user groups.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.GetActive">
+            <summary>
+            Get all active user groups.
+            </summary>
+            <returns>The list of acitve user groups.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.Get(System.Int32)">
+            <summary>
+            Gets the specific user group by its id.
+            </summary>
+            <param name="id">The id of the required user group.</param>
+            <returns>The User group model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.Post(CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Creates new user group.
+            </summary>
+            <param name="model">The user group model.</param>
+            <returns>The user group model containing id of the newly created user group.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.AddUsers(System.Int32,System.Int32[])">
+            <summary>
+            Add users to the specific user group.
+            </summary>
+            <param name="userGroupId">The user group id in which users are required to be added.</param>
+            <param name="userIds">The list of user ids required to be added in user group.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.UpdateUsers(System.Int32,System.Int32[])">
+            <summary>
+            Update users of the specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <param name="userIds">The list of user ids.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.AddServicePointGroups(System.Int32,System.Int32[])">
+            <summary>
+            Add service point groups to specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <param name="servicePointGroupIds">The list of service point group ids.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.UpdateServicePointGroups(System.Int32,System.Int32[])">
+            <summary>
+            Updates service point groups of specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <param name="servicePointGroupIds">The list of service point group ids.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.Put(System.Int32,CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Updates the user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be updated.</param>
+            <param name="model">The user group model object that contains properties of user group required to be updated.</param>
+            <returns>Updated user group model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.Delete(System.Int32)">
+            <summary>
+            Deletes the specified user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be deleted.</param>
+            <returns>A success or failure.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple user groups by their ids.
+            </summary>
+            <param name="model">The model containing ids of the user groups.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all user groups with respect to filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params object.</param>
+            <returns>Delete response.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.MultiDelete(System.Int32,System.Collections.Generic.List{CF.Domain.Core.Entities.UserGroupEntity})">
+            <summary>
+            Gets the delete response.
+            </summary>
+            <param name="total">The total items initially required to be deleted.</param>
+            <param name="list">The list of items to be deleted.</param>
+            <returns>Success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.GetUsers(System.Int32)">
+            <summary>
+            Gets all users by user group id.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of users.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.impl.UserGroupsService.GetServicePointGroups(System.Int32)">
+            <summary>
+            Gets the service point groups associated with specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of service point groups.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService">
+            <summary>
+            The Column Preference service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService.#ctor(CF.Domain.Core.CFDbContext,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="sender">The Event Sender.</param>
+            <param name="logger"></param>
+            <param name="httpContext">Current HTTP Context</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService.PostVisibility(System.Int32,CF.Shared.Models.Privileges.ColumnsModel)">
+            <summary>
+            Post Visibility.
+            </summary>
+            <param name="userId">The id of the user for which column visibility is being set.</param>
+            <param name="model">The screen column model.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService.PostOrdering(CF.Shared.Models.Privileges.ColumnsModel)">
+            <summary>
+            Updates ordering of screen columns.
+            This call will remove all the columns, except columns in the list by setting their order w.r.t. order in list.
+            </summary>
+            <param name="model">The screen column model.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService.GetVisible(System.Int32)">
+            <summary>
+            Gets all screen columns of the specified user, in the order, in which they were set by the user.
+            </summary>
+            <param name="userId">The id of the user.</param>
+            <returns>List of columns in user defined order.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPreference.Impl.ColPreferenceService.GetVisible(System.Int32,System.Int32)">
+            <summary>
+            Gets all screen columns of the specified user of the specified screen, in the order, in which they were set by the user.
+            </summary>
+            <param name="userId">The id of the user.</param>
+            <param name="screenId">The id of the screen.</param>
+            <returns>List of columns in user defined order.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.ColPrivileges.IColPrivilegesService">
+            <summary>
+            Interface for Column Privileges service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPrivileges.IColPrivilegesService.Post(CF.Auth.Api.Models.WriteColPrivilegesModel)">
+            <summary>
+            Updates the column privileges.
+            </summary>
+            <returns>An String of action result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPrivileges.IColPrivilegesService.GetByRoleAndScreenId(System.Int32,System.Int32)">
+            <summary>
+            Gets the column privileges by role id and screen id.
+            </summary>
+            <param name="roleId">The role id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A list of column privileges.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService">
+            <summary>
+            The Column Privieges Service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService.#ctor(CF.Domain.Core.CFDbContext,Microsoft.AspNetCore.Http.IHttpContextAccessor,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService"/> class.
+            </summary>
+            <param name="context">The database context.</param>
+            <param name="httpContext"></param>
+            <param name="sender">The event sender.</param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService.Post(CF.Auth.Api.Models.WriteColPrivilegesModel)">
+            <summary>
+            Updates the column privileges.
+            </summary>
+            <returns>An String of action result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ColPrivileges.Impl.ColPrivilegesService.GetByRoleAndScreenId(System.Int32,System.Int32)">
+            <summary>
+            Gets the column privileges by role id and screen id.
+            </summary>
+            <param name="roleId">The role id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A list of column privileges.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IJWTTokenService">
+            <summary>
+            The jwt token service.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IJWTTokenService.GenerateJWTToken(CF.Domain.Core.Entities.UserEntity,System.Collections.Generic.List{System.String})">
+            <summary>
+            Generates the JWT token.
+            </summary>
+            <param name="userInfo">The user info.</param>
+            <param name="allowedScreensList">The allowed screens list.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IPrivilegesService">
+            <summary>
+            The privileges service.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IPrivilegesService.GetUserPrivilegesAsync(System.Int32)">
+            <summary>
+            Gets the user privileges Model async.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>An UserReadPrivilegesModel object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IPrivilegesService.GetUserPrivilegesReports(System.Int32)">
+            <summary>
+            Gets the user privileges Model async.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>An GetUserPrivilegesReports object.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService">
+            <summary>
+            The Role Screen service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService"/> class.
+            </summary>
+            <param name="context">Instance of <see cref="T:CF.Domain.Core.CFDbContext"/> will be injected</param>
+            <param name="mapper">Instance of <see cref="T:AutoMapper.IMapper"/> will be injected</param>
+            <param name="sender">Instance of <see cref="T:CF.EventBus.RabbitMQ.Sender.IEventSender"/> will be injected</param>
+            <param name="httpContext"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets list of role screens in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters.</param>
+            <returns>List of role screen Models.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.GetActive">
+            <summary>
+            All active role screens.
+            </summary>
+            <returns>A list of role screens.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.GetScreensByRoleId(System.Int32)">
+            <summary>
+            Get List of RoleScreenModel by specific role id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenModels are required.</param>
+            <returns>A list of RoleScreenModel by specific role id.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.GetElementsByRoleId(System.Int32)">
+            <summary>
+            Get List of RoleScreenElementModel by specific role id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenElementModels are required.</param>
+            <returns>List of role screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.GetElementsByRoleAndScreenId(System.Int32,System.Int32)">
+            <summary>
+            Get List of RoleScreenElementModel by specific role id and screen id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenElementModels are required.</param>
+            <param name="screenId">Screen Id on the basis of which RoleScreenElementModels are required.</param>
+            <returns>List of role screen element Models.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.PostRoleScreen(CF.Shared.Models.Privileges.RoleScreenModel)">
+            <summary>
+            Adds New RoleScreen.
+            </summary>
+            <param name="model">Role screen model.</param>
+            <returns>If Successfull returns the RoleScreenModel object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.BulkInsert(System.Int32,System.Collections.Generic.List{CF.Shared.Models.Privileges.PrivilegesModel},System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Adds New RoleScreen privileges information for the role after deleting old ones.
+            </summary>
+            <param name="roleId">role id of the role for which privileges are being updated.</param>
+            <param name="models">Fields wrapped in RoleScreenModel List which are to be inserted.</param>
+            <param name="allowedApplicationIds"></param>
+            <returns>If Successfull returns success message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.PostRoleScreenElement(CF.Shared.Models.Privileges.RoleScreenElementModel)">
+            <summary>
+            Adds New RoleScreenElement
+            </summary>
+            <param name="model">Fields wrapped in RoleScreenElementModel which are to be inserted.</param>
+            <returns>If Successful returns the RoleScreenElementModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.RoleScreens.Impl.RoleScreensService.BulkInsertElements(System.Int32,System.Int32,System.Collections.Generic.List{CF.Shared.Models.Privileges.RoleScreenElementModel})">
+            <summary>
+            Adds New RoleScreenElement privileges information for the role after deleting old ones.
+            </summary>
+            <param name="roleId">Role id of the role for which privileges are being updated.</param>
+            <param name="screenId">Screen id of the elements for which privileges are being updated.</param>
+            <param name="models">Fields wrapped in RoleScreenElementModel List which are to be inserted.</param>
+            <returns>If Successfull returns success message.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IRolesService">
+            <summary>
+            Interface for Roles service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the list of roles, on the basis of filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A list of RoleModel.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.GetActive">
+            <summary>
+            Get all active roles.
+            </summary>
+            <returns>A list of roles model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.GetRole(System.Int32)">
+            <summary>
+            Gets the role by its id.
+            </summary>
+            <param name="id">The id of the required role.</param>
+            <returns>A role model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.PutRole(System.Int32,CF.Shared.Models.Privileges.RoleModel)">
+            <summary>
+            Updates the role.
+            </summary>
+            <param name="id">The id of the role that needs to be updated.</param>
+            <param name="roleModel">The role Model.</param>
+            <returns>An object of role model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.PostRole(CF.Shared.Models.Privileges.RoleBaseModel)">
+            <summary>
+            Creates the role.
+            </summary>
+            <param name="roleModel">The roleModel object.</param>
+            <returns>An object of role model with newly created id.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.DeleteRole(System.Int32)">
+            <summary>
+            Deletes the role.
+            </summary>
+            <param name="id">The id of the role that needs to be deleted.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple roles by their ids.
+            </summary>
+            <param name="model">The model containing ids of the roles.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IRolesService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all roles with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params containing filter expression.</param>
+            <returns>A delete response containing list of ids of roles deleted.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService">
+            <summary>
+            The Screen elements service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.User.Api.Controllers.v1.UsersController},CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.ScreenElementsController"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="mapper">The mapper.</param>
+            <param name="logger">The logger.</param>
+            <param name="sender">The sender.</param>
+            <param name="httpContext"></param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.GetScreenElements(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the screen elements by query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters.</param>
+            <returns>A list of screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.GetAllScreenElements">
+            <summary>
+            Get all active screen elements.
+            </summary>
+            <returns>List of active screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.GetScreenElement(System.Int32)">
+            <summary>
+            Gets the specified screen element.
+            </summary>
+            <param name="id">The id of the required screen element.</param>
+            <returns>The required screen element model object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.PostScreenElement(CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Creates new screen element.
+            </summary>
+            <param name="model">The screen element model.</param>
+            <returns>A newly created screen element object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.PutScreenElement(System.Int32,CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Updates the screen element.
+            </summary>
+            <param name="id">The id of the screen element to be updated.</param>
+            <param name="model">The screen element model.</param>
+            <returns>The object of updated screen element model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.Impl.ScreenElementsService.PostAll(System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates new screen elements of a particular screen.
+            </summary>
+            <param name="screenId">The screen id to which new screen elements will be associated.</param>
+            <param name="screenElementNames">List of screen element names.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.ScreenElements.IScreenElementsService">
+            <summary>
+            Interface for Screen elements service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.GetScreenElements(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the screen elements by query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters.</param>
+            <returns>A list of screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.GetAllScreenElements">
+            <summary>
+            Get all active screen elements.
+            </summary>
+            <returns>List of active screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.GetScreenElement(System.Int32)">
+            <summary>
+            Gets the specified screen element.
+            </summary>
+            <param name="id">The id of the required screen element.</param>
+            <returns>The required screen element model object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.PostScreenElement(CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Creates new screen element.
+            </summary>
+            <param name="model">The screen element model.</param>
+            <returns>A newly created screen element object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.PutScreenElement(System.Int32,CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Updates the screen element.
+            </summary>
+            <param name="id">The id of the screen element to be updated.</param>
+            <param name="model">The screen element model.</param>
+            <returns>The object of updated screen element model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.ScreenElements.IScreenElementsService.PostAll(System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates new screen elements of a particular screen.
+            </summary>
+            <param name="screenId">The screen id to which new screen elements will be associated.</param>
+            <param name="screenElementNames">List of screen element names.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IScreenPreferencesService">
+            <summary>
+            Interface for Screen Preferences service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IScreenPreferencesService.AddScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IScreenPreferencesService.GetAllPreferences(System.Int32)">
+            <summary>
+            Gets all the preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>A Task of action result.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IScreenPreferencesService.RemoveScreenPreferences(System.Int32,System.Int32)">
+            <summary>
+            Adds the screen preferences.
+            </summary>
+            <param name="userId">The user id.</param>
+            <param name="screenId">The screen id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IScreenPreferencesService.AddScreenPageSizePreferences(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Adds Screen PageSize Preferences
+            </summary>
+            <param name="userId"></param>
+            <param name="screenId"></param>
+            <param name="pageSize"></param>
+        </member>
+        <member name="T:CF.Auth.Api.Services.Screens.Impl.ScreensService">
+            <summary>
+            The Screen service implementation
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.User.Api.Controllers.v1.UsersController},CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.Screens.Impl.ScreensService"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.GetScreens(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get All Screens.
+            </summary>
+            <param name="queryStringParams">Optional QueryStringParams (from request query string) for filtering, ordering and paging of data</param>
+            <returns>A list of screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.GetAllScreens">
+            <summary>
+            Get All Screens.
+            </summary>
+            <returns>List of screens model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.GetAllPrivileges">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.GetScreen(System.Int32)">
+            <summary>
+            Get specific screen by its Id.
+            </summary>
+            <param name="id">Id of the required screen</param>
+            <returns>Screens model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.GetElementsByScreenId(System.Int32)">
+            <summary>
+            Get List of Screen Elements by its ScreenId.
+            </summary>
+            <param name="screenId">Id of the screen.</param>
+            <returns>List of screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.PostScreen(CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Creates new screen.
+            </summary>
+            <param name="model">The screens model.</param>
+            <returns>An object of newly created screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.PutScreen(System.Int32,CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Updates the screen.
+            </summary>
+            <param name="id">id of screen that is being updated.</param>
+            <param name="model">The screens model.</param>
+            <returns>An object of updated screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.Impl.ScreensService.PostAll(System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates multiple screens.
+            </summary>
+            <param name="screenNames">The list of screen names that needs to be created.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.Screens.IScreensService">
+            <summary>
+            Interface for Screen service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.GetScreens(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get All Screens.
+            </summary>
+            <param name="queryStringParams">Optional QueryStringParams (from request query string) for filtering, ordering and paging of data</param>
+            <returns>A list of screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.GetAllScreens">
+            <summary>
+            Get All Screens.
+            </summary>
+            <returns>List of screens model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.GetScreen(System.Int32)">
+            <summary>
+            Get specific screen by its Id.
+            </summary>
+            <param name="id">Id of the required screen</param>
+            <returns>Screens model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.GetElementsByScreenId(System.Int32)">
+            <summary>
+            Get List of Screen Elements by its ScreenId.
+            </summary>
+            <param name="screenId">Id of the screen.</param>
+            <returns>List of screen elements.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.PostScreen(CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Creates new screen.
+            </summary>
+            <param name="model">The screens model.</param>
+            <returns>An object of newly created screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.PutScreen(System.Int32,CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Updates the screen.
+            </summary>
+            <param name="id">id of screen that is being updated.</param>
+            <param name="model">The screens model.</param>
+            <returns>An object of updated screen model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.PostAll(System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates multiple screens.
+            </summary>
+            <param name="screenNames">The list of screen names that needs to be created.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Screens.IScreensService.GetAllPrivileges">
+            <summary>
+            Temp
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService">
+            <summary>
+            UserDetail Service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,System.IServiceProvider,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.UserDetail.Impl.UserDetailService})">
+            <summary>
+            UserDetailService constructor
+            </summary>
+            <param name="context"></param>
+            <param name="mapper"></param>
+            <param name="provider"></param>
+            <param name="httpContext"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService.GetUserDetailAsync">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService.Build(CF.Domain.Core.Entities.ApplicationReportEntity)">
+            <summary>
+            Builds AdminReportsModel from RolesReportEntity object.
+            </summary>
+            <param name="element">The AdminReportsModel Model to build from.</param>
+            <returns>Created AdminReportsModel object</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService.GetTranslationsViewAsync">
+            <summary>
+            Get Translations Async
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.Impl.UserDetailService.GetTranslationsAsync">
+            <summary>
+            Get Translations Async
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="T:CF.Auth.Api.Services.UserDetail.IUserDetailService">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.IUserDetailService.GetUserDetailAsync">
+            <summary>
+            GetUserDetailAsync
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.IUserDetailService.GetTranslationsAsync">
+            <summary>
+            GetTranslationsAsync
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserDetail.IUserDetailService.GetTranslationsViewAsync">
+            <summary>
+            GetTranslationsViewAsync
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.IUserGroupsService">
+            <summary>
+            Interface for User Group service
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets all user groups w.r.t to criteria provided in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters object.</param>
+            <returns>The result containing list of user groups.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.GetActive">
+            <summary>
+            Get all active user groups.
+            </summary>
+            <returns>The list of acitve user groups.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.Get(System.Int32)">
+            <summary>
+            Gets the specific user group by its id.
+            </summary>
+            <param name="id">The id of the required user group.</param>
+            <returns>The User group model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.Post(CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Creates new user group.
+            </summary>
+            <param name="model">The user group model.</param>
+            <returns>The user group model containing id of the newly created user group.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.Put(System.Int32,CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Updates the user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be updated.</param>
+            <param name="model">The user group model object that contains properties of user group required to be updated.</param>
+            <returns>Updated user group model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.Delete(System.Int32)">
+            <summary>
+            Deletes the specified user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be deleted.</param>
+            <returns>A success or failure.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple user groups by their ids.
+            </summary>
+            <param name="model">The model containing ids of the user groups.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all user groups with respect to filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params object.</param>
+            <returns>Delete response.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.GetUsers(System.Int32)">
+            <summary>
+            Gets all users by user group id.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of users.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.IUserGroupsService.GetServicePointGroups(System.Int32)">
+            <summary>
+            Gets the service point groups associated with specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of service point groups.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.Users.Impl.UsersService">
+            <summary>
+            The users service.
+            </summary>
+        </member>
+        <member name="F:CF.Auth.Api.Services.Users.Impl.UsersService.FixedId">
+            <summary>
+            The fixed user id.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.IsFixed(System.Int32)">
+            <summary>
+            Is this entity fixed, user cannot delete a fixed entity.
+            </summary>
+            <param name="id">The id.</param>
+            <returns>A bool.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.Users.Impl.UsersService},CF.EventBus.RabbitMQ.Sender.IEventSender,CF.Auth.Api.Services.IAuthService,Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.Users.Impl.UsersService"/> class.
+            </summary>
+            <param name="context">The db context.</param>
+            <param name="mapper">The Model mapper.</param>
+            <param name="logger">The ILogger logger.</param>
+            <param name="sender">The IEventSender event publisher.</param>
+            <param name="authService">The auth service.</param>
+            <param name="accessor">The http context accessor.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetUser(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the users with specified pagination and filteration request.
+            </summary>
+            <param name="queryStringParams">The pagination and filteration query string params.</param>
+            <returns>A list of users Model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetActive">
+            <summary>
+            Get all active users (IsActive property equals to true).
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetUser(System.Int32)">
+            <summary>
+            Gets the user with user id.
+            </summary>
+            <param name="id">The id of the User.</param>
+            <returns>The user model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetTypes">
+            <summary>
+            Gets the user types.
+            </summary>
+            <returns>The list of user types.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetRoles(System.Int32)">
+            <summary>
+            Gets the specific user's roles.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>List of user roles.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetGroups(System.Int32)">
+            <summary>
+            Gets the specific user's groups.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>List of user groups.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.PutPreferences(System.Int32,CF.Shared.Models.Privileges.UserPreferencesModel)">
+            <summary>
+            Update user preferences.
+            </summary>
+            <returns>A Success Message</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.Post(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Adds new user including insertion of user in Microsoft Identity framework.
+            </summary>
+            <param name="model">The model containing UserName, Email and Password.</param>
+            <returns>The newly created user.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.ConvertEntityToModel(CF.Domain.Core.Entities.UserEntity)">
+            <summary>
+            Converts the entity to model.
+            </summary>
+            <param name="user">The user.</param>
+            <returns>An UserReadModel.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.GetErrorMessageDictionary(System.String)">
+            <summary>
+            Gets the error message dictionary.
+            </summary>
+            <param name="error">The error message.</param>
+            <returns>A Dictionary object.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.Put(System.Int32,CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Updates user data.
+            </summary>
+            <param name="id">The id of the user to be updated.</param>
+            <param name="userModel">The UserReadModel containing the values to be updated.</param>
+            <returns>The updated user model.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.Delete(System.Int32)">
+            <summary>
+            Deletes a specific user.
+            </summary>
+            <param name="id">The id of the user to delete.</param>
+            <returns>Success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.BulkUpdate(CF.Auth.Api.Models.UserBulkUpdateModel)">
+            <summary>
+            Updates user type and/or organization and/or user group, of multiple users.
+            </summary>
+            <param name="model">User bulk update model object containing information to be updated.</param>
+            <returns>Success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.BulkUpdate(CF.Auth.Api.Models.UserBulkUpdateModelBase,System.Collections.Generic.List{CF.Domain.Core.Entities.UserEntity})">
+            <summary>
+            Updates user type and/or organization and/or user group, of multiple users.
+            </summary>
+            <param name="model">The user bulk update model.</param>
+            <param name="list">The list of users to be updated.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.BulkUpdate(CF.Auth.Api.Models.UserBulkUpdateModelBase,System.String)">
+            <summary>
+            Updates user type and/or organization and/or user group, of multiple users on the basis of filter expression provided in query string parameters.
+            </summary>
+            <param name="filterExpression">The filter expression.</param>
+            <param name="model">Bulk update model object containing information to be updated.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.PutUserCredentials(CF.Auth.Api.Models.UserCredentialsModel)">
+            <summary>
+            Updates the user password.
+            User password's hash is stored in identity user table.
+            </summary>
+            <param name="model">The model containing username and password. (Current implementation does not updates username) </param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple users by their ids.
+            </summary>
+            <param name="model">The model containing ids of the users.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.DeleteAll(System.String)">
+            <summary>
+            Deletes all users with respect to filter expression in query string parameters.
+            </summary>
+            <param name="filterExpression">The filter expression.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.Users.Impl.UsersService.MultiDelete(System.Int32,System.Collections.Generic.List{CF.Domain.Core.Entities.UserEntity})">
+            <summary>
+            To return delete response containing list of ids of users deleted successfully.
+            </summary>
+            <param name="total">The total rows required to be deleted.</param>
+            <param name="list">The list of users to be deleted.</param>
+            <returns>An action result of delete response object containing list of ids of users deleted successfully.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService">
+            <summary>
+            The user types service.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService.#ctor(CF.Domain.Core.CFDbContext,AutoMapper.IMapper,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.UserTypes.Impl.UserTypesService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService"/> class.
+            </summary>
+            <param name="context">The context.</param>
+            <param name="mapper">The mapper.</param>
+            <param name="sender">The sender.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get all user types with pagination.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService.GetActive">
+            <summary>
+            Get all active user types.
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.UserTypes.Impl.UserTypesService.Get(System.Int32)">
+            <summary>
+            Gets the user type.
+            </summary>
+            <param name="id">The id of the required user type.</param>
+            <returns>The user type model.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService">
+            <summary>
+            The user verification service.
+            </summary>
+        </member>
+        <member name="F:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.EmailConfirmationCallBackUrl">
+            <summary>
+            The email confirmation call back url.
+            </summary>
+        </member>
+        <member name="F:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.LoginProvider">
+            <summary>
+            The login provider.
+            </summary>
+        </member>
+        <member name="F:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.EmailConfirmationLinkId">
+            <summary>
+            The email confirmation link id.
+            </summary>
+        </member>
+        <member name="F:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.PasswordResetLinkId">
+            <summary>
+            The password reset link id.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Identity.UserManager{CF.Domain.Core.Entities.UserAuthEntity},CF.Domain.Core.CFDbContext,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Services.impl.AuthService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService"/> class.
+            </summary>
+            <param name="config">The config.</param>
+            <param name="userManager">The user manager.</param>
+            <param name="context">The context.</param>
+            <param name="sender">The sender.</param>
+            <param name="httpContext">The http context.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.SendEmailConfirmation(CF.Domain.Core.Entities.UserAuthEntity)">
+            <summary>
+            Confirms the email.
+            </summary>
+            <param name="identityUser">The identity user.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.GenerateCallbackUrl(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Generates the callback url.
+            </summary>
+            <param name="flag">The flag.</param>
+            <param name="userId">The user id.</param>
+            <param name="email">The email address.</param>
+            <param name="token">The token.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.SendPasswordResetLink(CF.Domain.Core.Entities.UserAuthEntity)">
+            <summary>
+            Resets the password.
+            </summary>
+            <param name="identityUser">The identity user.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.IsValidBase64String(System.String)">
+            <summary>
+            check whether base64 string is valid or not
+            </summary>
+            <param name="base64"></param>
+            <returns>bool value</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.VerifyEmail(CF.Auth.Api.Models.VerifyEmailModel)">
+            <summary>
+            Verifies the email.
+            </summary>
+            <param name="model">The verify email model.</param>
+            <returns>An UserRegistrationResult.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.ResendEmailConfirmation(System.Int32)">
+            <summary>
+            Resends the email confirmation.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>True if email sent successfully, else returns false.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.SendPasswordResetLink(System.String)">
+            <summary>
+            Sends the forgot password link to user's email address.
+            </summary>
+            <param name="email">The email address of the user.</param>
+            <returns>Empty string if email sent successfully, else returns error message.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.Impl.UserVerificationService.GetTokenName(System.Int32)">
+            <summary>
+            Gets the token name.
+            </summary>
+            <param name="tokenId">The token id.</param>
+            <returns>A string.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.Services.VerifyUser.IUserVerificationService">
+            <summary>
+            The user verification service.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.IUserVerificationService.SendEmailConfirmation(CF.Domain.Core.Entities.UserAuthEntity)">
+            <summary>
+            Confirms the email.
+            </summary>
+            <param name="identityUser">The identity user.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.IUserVerificationService.ResendEmailConfirmation(System.Int32)">
+            <summary>
+            Resends the email confirmation.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.IUserVerificationService.SendPasswordResetLink(System.String)">
+            <summary>
+            Sends the password reset link.
+            </summary>
+            <param name="email">The email.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Auth.Api.Services.VerifyUser.IUserVerificationService.VerifyEmail(CF.Auth.Api.Models.VerifyEmailModel)">
+            <summary>
+            Verifies the email.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Auth.Api.DefaultDataProtectorTokenProvider`1">
+            <summary>
+            The default data protector token provider.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.DefaultDataProtectorTokenProvider`1.#ctor(Microsoft.AspNetCore.DataProtection.IDataProtectionProvider,Microsoft.Extensions.Options.IOptions{CF.Auth.Api.DefaultDataProtectorTokenProviderOptions},Microsoft.Extensions.Logging.ILogger{Microsoft.AspNetCore.Identity.DataProtectorTokenProvider{`0}})">
+            <summary>
+            Initializes a new instance of the DefaultDataProtectorTokenProvider class.
+            </summary>
+            <param name="dataProtectionProvider">The data protection provider.</param>
+            <param name="options">The options.</param>
+            <param name="logger">The logger.</param>
+        </member>
+        <member name="T:CF.Auth.Api.DefaultDataProtectorTokenProviderOptions">
+            <summary>
+            The default data protector token provider options.
+            </summary>
+        </member>
+        <member name="T:CF.Auth.Api.Startup">
+            <summary>
+            The startup of the API project.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Auth.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.Auth.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration object from appsettings.json.
+            </summary>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services to which we can call extension methods or inject IOC objects</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.ConfigureEncryptionProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the encryption provider.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.ConfigureAutoMapper(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the auto mapper.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.Auth.Api.Startup},CF.Domain.Core.CFDbContext)">
+            <summary>
+            Configures the application based on environment.
+            </summary>
+            <param name="app">The applicationbuilder object</param>
+            <param name="env">The environment object.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The logger.</param>
+            <param name="context">The database context.</param>
+        </member>
+        <member name="M:CF.Auth.Api.Startup.SetupDatabaseConfig(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Sets up the database to teh services based on the config provided in appsettings.json.
+            </summary>
+            <param name="services">The services to which we can call extension methods</param>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.RolesController">
+            <summary>
+            The roles controller.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.#ctor(CF.Auth.Api.Services.IRolesService,CF.Auth.Api.Services.RoleScreens.IRoleScreensService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.RolesController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the list of roles, on the basis of filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A list of RoleModel.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.GetActive">
+            <summary>
+            Get all active roles.
+            </summary>
+            <returns>A list of roles model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.GetRole(System.Int32)">
+            <summary>
+            Gets the role by its id.
+            </summary>
+            <param name="id">The id of the required role.</param>
+            <returns>A role model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.PutRole(System.Int32,CF.Shared.Models.Privileges.RoleModel)">
+            <summary>
+            Updates the role.
+            </summary>
+            <param name="id"></param>
+            <param name="roleModel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.PostRole(CF.Shared.Models.Privileges.RoleBaseModel)">
+            <summary>
+            Creates the role.
+            </summary>
+            <param name="roleModel">The roleModel object.</param>
+            <returns>An object of role model with newly created id.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.DeleteRole(System.Int32)">
+            <summary>
+            Deletes the role.
+            </summary>
+            <param name="id">The id of the role that needs to be deleted.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple roles by their ids.
+            </summary>
+            <param name="model">The model containing ids of the roles.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RolesController.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all roles with respect to filter expression.
+            </summary>
+            <param name="queryStringParams">The query string params containing filter expression.</param>
+            <returns>A delete response containing list of ids of roles deleted.</returns>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.RoleScreensController">
+            <summary>
+            The RoleScreens Controller.
+            This controller is responsible for providing list of screens and their related screen elements by user role.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.#ctor(CF.Auth.Api.Services.RoleScreens.IRoleScreensService,CF.Auth.Api.Services.Screens.IScreensService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.RoleScreensController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets list of role screens in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters.</param>
+            <returns>List of role screen Models.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.GetActive">
+            <summary>
+            All active role screens.
+            </summary>
+            <returns>A list of role screens.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.GetScreensByRoleId(System.Int32)">
+            <summary>
+            Get List of RoleScreenModel by specific role id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenModels are required.</param>
+            <returns>A list of RoleScreenModel by specific role id.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.GetElementsByRoleId(System.Int32)">
+            <summary>
+            Get List of RoleScreenElementModel by specific role id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenElementModels are required.</param>
+            <returns>List of role screen elements.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.GetElementsByRoleAndScreenId(System.Int32,System.Int32)">
+            <summary>
+            Get List of RoleScreenElementModel by specific role id and screen id.
+            </summary>
+            <param name="roleId">User's Role Id on the basis of which RoleScreenElementModels are required.</param>
+            <param name="screenId">Screen Id on the basis of which RoleScreenElementModels are required.</param>
+            <returns>List of role screen element Models.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.PostRoleScreen(CF.Shared.Models.Privileges.RoleScreenModel)">
+            <summary>
+            Adds New RoleScreen.
+            </summary>
+            <param name="model">Role screen model.</param>
+            <returns>If Successfull returns the RoleScreenModel object.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.PostRoleScreenElement(CF.Shared.Models.Privileges.RoleScreenElementModel)">
+            <summary>
+            Adds New RoleScreenElement
+            </summary>
+            <param name="model">Fields wrapped in RoleScreenElementModel which are to be inserted.</param>
+            <returns>If Successful returns the RoleScreenElementModel object</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.RoleScreensController.BulkInsertElements(System.Int32,System.Int32,System.Collections.Generic.List{CF.Shared.Models.Privileges.RoleScreenElementModel})">
+            <summary>
+            Adds New RoleScreenElement privileges information for the role after deleting old ones.
+            </summary>
+            <param name="roleId">Role id of the role for which privileges are being updated.</param>
+            <param name="screenId">Screen id of the elements for which privileges are being updated.</param>
+            <param name="models">Fields wrapped in RoleScreenElementModel List which are to be inserted.</param>
+            <returns>If Successfull returns success message.</returns>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.ScreenElementsController">
+            <summary>
+            The screen elements controller.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.#ctor(CF.Auth.Api.Services.ScreenElements.IScreenElementsService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.ScreenElementsController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.GetScreenElements(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the screen elements by query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters.</param>
+            <returns>A list of screen elements.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.GetAllScreenElements">
+            <summary>
+            Get all active screen elements.
+            </summary>
+            <returns>List of active screen elements.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.GetScreenElement(System.Int32)">
+            <summary>
+            Gets the specified screen element.
+            </summary>
+            <param name="id">The id of the required screen element.</param>
+            <returns>The required screen element model object.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.PostScreenElement(CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Creates new screen element.
+            </summary>
+            <param name="model">The screen element model.</param>
+            <returns>A newly created screen element object.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.PutScreenElement(System.Int32,CF.Auth.Api.Models.ScreenElementModel)">
+            <summary>
+            Updates the screen element.
+            </summary>
+            <param name="id">The id of the screen element to be updated.</param>
+            <param name="model">The screen element model.</param>
+            <returns>The object of updated screen element model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreenElementsController.PostAll(System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates new screen elements of a particular screen.
+            </summary>
+            <param name="screenId">The screen id to which new screen elements will be associated.</param>
+            <param name="screenElementNames">List of screen element names.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.ScreensController">
+            <summary>
+            The Screens Controller.
+            This controller is responsible for providing list of screens and their related screen elements.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.#ctor(CF.Auth.Api.Services.Screens.IScreensService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.ScreensController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.GetScreens(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Get All Screens.
+            </summary>
+            <param name="queryStringParams">Optional QueryStringParams (from request query string) for filtering, ordering and paging of data</param>
+            <returns>A list of screen model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.GetAllScreens">
+            <summary>
+            Get All Screens.
+            </summary>
+            <returns>List of screens model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.GetAllPrivileges">
+            <summary>
+            Get All Screens.
+            </summary>
+            <returns>List of screens model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.GetScreen(System.Int32)">
+            <summary>
+            Get specific screen by its Id.
+            </summary>
+            <param name="id">Id of the required screen</param>
+            <returns>Screens model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.GetElementsByScreenId(System.Int32)">
+            <summary>
+            Get List of Screen Elements by its ScreenId.
+            </summary>
+            <param name="screenId">Id of the screen.</param>
+            <returns>List of screen elements.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.PostScreen(CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Creates new screen.
+            </summary>
+            <param name="model">The screens model.</param>
+            <returns>An object of newly created screen model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.PutScreen(System.Int32,CF.Shared.Models.Models.ScreensModel)">
+            <summary>
+            Updates the screen.
+            </summary>
+            <param name="id">id of screen that is being updated.</param>
+            <param name="model">The screens model.</param>
+            <returns>An object of updated screen model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.ScreensController.PostAll(System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates multiple screens.
+            </summary>
+            <param name="screenNames">The list of screen names that needs to be created.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.UserGroupsController">
+            <summary>
+            The user groups controller.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.#ctor(CF.Auth.Api.Services.IUserGroupsService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.UserGroupsController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.GetAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets all user groups w.r.t to criteria provided in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string parameters object.</param>
+            <returns>The result containing list of user groups.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.GetActive">
+            <summary>
+            Get all active user groups.
+            </summary>
+            <returns>The list of acitve user groups.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.Get(System.Int32)">
+            <summary>
+            Gets the specific user group by its id.
+            </summary>
+            <param name="id">The id of the required user group.</param>
+            <returns>The User group model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.Post(CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Creates new user group.
+            </summary>
+            <param name="model">The user group model.</param>
+            <returns>The user group model containing id of the newly created user group.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.Put(System.Int32,CF.Shared.Models.UserGroupModel)">
+            <summary>
+            Updates the user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be updated.</param>
+            <param name="model">The user group model object that contains properties of user group required to be updated.</param>
+            <returns>Updated user group model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.Delete(System.Int32)">
+            <summary>
+            Deletes the specified user group.
+            </summary>
+            <param name="id">The id of the user group that needs to be deleted.</param>
+            <returns>A success or failure.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple user groups by their ids.
+            </summary>
+            <param name="model">The model containing ids of the user groups.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Delete all user groups with respect to filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params object.</param>
+            <returns>Delete response.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.GetUsers(System.Int32)">
+            <summary>
+            Gets all users by user group id.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of users.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UserGroupsController.GetServicePointGroups(System.Int32)">
+            <summary>
+            Gets the service point groups associated with specified user group.
+            </summary>
+            <param name="userGroupId">The user group id.</param>
+            <returns>List of service point groups.</returns>
+        </member>
+        <member name="T:CF.User.Api.Controllers.v1.UsersController">
+            <summary>
+            The users controller.
+            </summary>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.#ctor(CF.Auth.Api.Services.Users.IUsersService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.User.Api.Controllers.v1.UsersController"/> class.
+            </summary>
+            <param name="service">Users service.</param>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetUser(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the users with specified pagination and filteration request.
+            </summary>
+            <param name="queryStringParams">The pagination and filteration query string params.</param>
+            <returns>A list of users Model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetActive">
+            <summary>
+            Get all active users (IsActive property equals to true).
+            </summary>
+            <returns>An ActionResult.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetUser(System.Int32)">
+            <summary>
+            Gets the user with user id.
+            </summary>
+            <param name="id">The id of the User.</param>
+            <returns>The user model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetTypes">
+            <summary>
+            Gets the user types.
+            </summary>
+            <returns>The list of user types.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetRoles(System.Int32)">
+            <summary>
+            Gets the specific user's roles.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>List of user roles.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.GetGroups(System.Int32)">
+            <summary>
+            Gets the specific user's groups.
+            </summary>
+            <param name="userId">The user id.</param>
+            <returns>List of user groups.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.PutPreferences(System.Int32,CF.Shared.Models.Privileges.UserPreferencesModel)">
+            <summary>
+            Update user preferences.
+            </summary>
+            <returns>A Success Message</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.Post(CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Adds new user including insertion of user in Microsoft Identity framework.
+            </summary>
+            <param name="model">The model containing UserName, Email and Password.</param>
+            <returns>The newly created user.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.Put(System.Int32,CF.Shared.Models.Privileges.UserReadModel)">
+            <summary>
+            Updates user data.
+            </summary>
+            <param name="id">The id of the user to be updated.</param>
+            <param name="userModel">The UserReadModel containing the values to be updated.</param>
+            <returns>The updated user model.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.Delete(System.Int32)">
+            <summary>
+            Deletes a specific user.
+            </summary>
+            <param name="id">The id of the user to delete.</param>
+            <returns>Success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.BulkUpdate(CF.Auth.Api.Models.UserBulkUpdateModel)">
+            <summary>
+            Updates user type and/or organization and/or user group, of multiple users.
+            </summary>
+            <param name="model">User bulk update model object containing information to be updated.</param>
+            <returns>Success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.BulkUpdate(CF.Auth.Api.Models.UserBulkUpdateModelBase,CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Updates user type and/or organization and/or user group, of multiple users on the basis of filter expression provided in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <param name="model">Bulk update model object containing information to be updated.</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.PutUserCredentials(System.Int32,CF.Auth.Api.Models.UserCredentialsModel)">
+            <summary>
+            Updates the user password.
+            User password's hash is stored in identity user table.
+            </summary>
+            <param name="id">User id (int) of user that links identity user to system user.</param>
+            <param name="model">The model containing username and password. (Current implementation does not updates username) </param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.ResendEmailConfirmation(System.Int32,CF.Auth.Api.Services.VerifyUser.IUserVerificationService)">
+            <summary>
+            Sends email confirmation link to user's email address.
+            </summary>
+            <param name="id">The id of the user, whose email address needs to be confirmed.</param>
+            <param name="verifyUser">The user verification service</param>
+            <returns>A success or failure message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.BulkDelete(CF.Shared.Models.BulkDeleteModel)">
+            <summary>
+            Delete multiple users by their ids.
+            </summary>
+            <param name="model">The model containing ids of the users.</param>
+            <returns>Success or failure code with respective message.</returns>
+        </member>
+        <member name="M:CF.User.Api.Controllers.v1.UsersController.DeleteAll(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Deletes all users with respect to filter expression in query string parameters.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>An ActionResult.</returns>
+        </member>
+    </members>
+</doc>

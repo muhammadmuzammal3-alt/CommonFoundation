@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <UserSecretsId>2044ebab-6ee3-4259-8249-dbe571242886</UserSecretsId>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>.\CF.Communication.Api.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Logs\**" />
+    <Compile Remove="Repository\**" />
+    <Content Remove="Logs\**" />
+    <Content Remove="Repository\**" />
+    <EmbeddedResource Remove="Logs\**" />
+    <EmbeddedResource Remove="Repository\**" />
+    <None Remove="Logs\**" />
+    <None Remove="Repository\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="5.0.1" />
+	  <PackageReference Include="AspNetCore.HealthChecks.Uris" Version="5.0.1" />
+	  <PackageReference Include="AspNetCore.HealthChecks.Rabbitmq" Version="5.0.1" />
+	  <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="5.0.1" />
+	  <PackageReference Include="Microsoft.Windows.Compatibility" Version="5.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="5.0.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.10.9" />
+    <PackageReference Include="NETCore.MailKit" Version="2.1.0" />
+    <PackageReference Include="SendGrid" Version="9.22.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
+	  <PackageReference Include="Serilog" Version="2.10.0" />
+		<PackageReference Include="Serilog.Extensions.Logging.File" Version="2.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CF.Communication.Core\CF.Communication.Core.csproj" />
+    <ProjectReference Include="..\CF.EventBus.RabbitMQ\CF.EventBus.RabbitMQ.csproj" />
+    <ProjectReference Include="..\CF.HealthChecks\CF.HealthChecks.csproj" />
+    <ProjectReference Include="..\CF.Shared.Mvc\CF.Shared.Mvc.csproj" />
+    <ProjectReference Include="..\CF.Shared.Services\CF.Shared.Services.csproj" />
+  </ItemGroup>
+
+
+</Project>

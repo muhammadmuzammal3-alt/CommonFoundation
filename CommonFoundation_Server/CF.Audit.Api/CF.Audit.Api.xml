@@ -1,0 +1,384 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.Audit.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.Audit.Api.Controllers.AuditController">
+            <summary>
+            The Audit api controller.
+            Following controller will be used to get and filter audit logs.
+            When user performs exports on a particular screen a post call is submitted to log export operation.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Controllers.AuditController.#ctor(CF.Audit.Api.Services.IAuditService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Controllers.AuditController"/> class.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Controllers.AuditController.GetAudits(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the Audit logs.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>Audit logs.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Controllers.AuditController.PostAudit(CF.Audit.Api.Models.ExportLogModel)">
+            <summary>
+            Logs the export audit.
+            </summary>
+            <param name="model">The export log model containing export information.</param>
+            <returns>Return ok response if logged successfully.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Controllers.AuditController.GetTables">
+            <summary>
+            Endpoint to get all active Global messages records, on the basis of filter expression in query string parameters. 
+            </summary>
+            <returns>A list of all active Global messages</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Controllers.AuditController.GetUsers">
+            <summary>
+            Endpoint to get all active Global messages records, on the basis of filter expression in query string parameters. 
+            </summary>
+            <returns>A list of all active Global messages</returns>
+        </member>
+        <member name="T:CF.Audit.Api.Database.AuditDbContext">
+            <summary>
+            Database context for Audits and related entities (if any)
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Database.AuditDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{CF.Audit.Api.Database.AuditDbContext})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Database.AuditDbContext"/> class.
+            </summary>
+            <param name="options">DB Context options/configs</param>
+        </member>
+        <member name="M:CF.Audit.Api.Database.AuditDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Lifecycle method triggers when the model is being created
+            </summary>
+            <param name="modelBuilder">The model builder.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Database.AuditDbContext.BuildAuditModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Builds the Audit model.
+            </summary>
+            <param name="modelBuilder">The model builder to be used to create the Audit table schema.</param>
+        </member>
+        <member name="P:CF.Audit.Api.Database.AuditDbContext.Audits">
+            <summary>
+            Gets or sets the audit.
+            </summary>
+        </member>
+        <member name="P:CF.Audit.Api.Database.AuditDbContext.AuditTables">
+            <summary>
+            Gets or sets the Table.
+            </summary>AuditUserEntity
+        </member>
+        <member name="P:CF.Audit.Api.Database.AuditDbContext.AuditUsers">
+            <summary>
+            Gets or sets the Table.
+            </summary>
+        </member>
+        <member name="T:CF.Audit.Api.Events.Handlers.AuditEventHandler">
+            <summary>
+            The audit event handler.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Events.Handlers.AuditEventHandler.#ctor(CF.Domain.Core.Repository.IRepository{CF.Domain.Core.Entities.AuditEntity},CF.Audit.Api.Services.IAuditService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Events.Handlers.AuditEventHandler"/> class.
+            </summary>
+            <param name="auditRepository">The Audit user repository.</param>
+            <param name="service"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Events.Handlers.AuditEventHandler.HandlerEvent(System.String)">
+            <summary>
+            Handles the audit event.
+            It converts each model (Created, Updated or Deleted) to audit model and save "audit log" inside a database,
+            using provided audit repository.
+            </summary>
+            <param name="eventMsg">The event msg.</param>
+        </member>
+        <member name="T:CF.Audit.Api.Events.QueueHandlerMappingFactory">
+            <summary>
+            The queue handler mapping factory.
+            It is used to map each message que with specific event handler to take care of.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Events.QueueHandlerMappingFactory.#ctor(System.IServiceProvider)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Events.QueueHandlerMappingFactory"/> class.
+            </summary>
+            <param name="provider">The service provider.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Events.QueueHandlerMappingFactory.GetQueueToHandlerMapping">
+            <summary>
+            Gets the queue to handler mapping.
+            If a message que is required to be added in event bus, its event handler needs to be implemented and then,
+            mapped in following mapping function.
+            </summary>
+            <returns>A Dictionary of event handlers.</returns>
+        </member>
+        <member name="T:CF.Audit.Api.Helpers.AuditEntryConverter">
+            <summary>
+            The audit entry converter.
+            Converts business audits to audit entity.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Helpers.AuditEntryConverter.ToAudit(System.String,CF.Audit.Api.Models.ExportLogModel)">
+            <summary>
+            Converts export log model to audit entity.
+            </summary>
+            <param name="userName">The user name.</param>
+            <param name="model">The export log model.</param>
+            <returns>A Domain.Core.Entities.Audit object.</returns>
+        </member>
+        <member name="T:CF.Audit.Api.Migrations.initialstructure">
+            <summary>
+            The initialstructure.
+            </summary>
+            <summary>
+            The initialstructure.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.initialstructure.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Ups the.
+            </summary>
+            <param name="migrationBuilder">The migration builder.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.initialstructure.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Downs the.
+            </summary>
+            <param name="migrationBuilder">The migration builder.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.initialstructure.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Builds the target model.
+            </summary>
+            <param name="modelBuilder">The model builder.</param>
+        </member>
+        <member name="T:CF.Audit.Api.Migrations.CreateTableNames_Table">
+            <summary>
+            CreateTableNames_Table
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateTableNames_Table.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Up
+            </summary>
+            <param name="migrationBuilder"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateTableNames_Table.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Down
+            </summary>
+            <param name="migrationBuilder"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateTableNames_Table.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            BuildTargetModel
+            </summary>
+            <param name="modelBuilder"></param>
+        </member>
+        <member name="T:CF.Audit.Api.Migrations.CreateUserNames_Table">
+            <summary>
+            CreateUserNames_Table
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateUserNames_Table.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Up
+            </summary>
+            <param name="migrationBuilder"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateUserNames_Table.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <summary>
+            Down
+            </summary>
+            <param name="migrationBuilder"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Migrations.CreateUserNames_Table.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            BuildTargetModel
+            </summary>
+            <param name="modelBuilder"></param>
+        </member>
+        <member name="T:CF.Audit.Api.Models.ExportLogModel">
+            <summary>
+            The export log model.
+            Following model will be used to pass data to audit, api when user exports on a screen from front end.
+            On each export, screen name and filter expression is logged along with current user name.
+            </summary>
+        </member>
+        <member name="P:CF.Audit.Api.Models.ExportLogModel.AuditType">
+            <summary>
+            Gets the audit type.
+            </summary>
+        </member>
+        <member name="P:CF.Audit.Api.Models.ExportLogModel.ScreenName">
+            <summary>
+            Gets or sets the screen name.
+            Screen on which export action is performed.
+            </summary>
+        </member>
+        <member name="P:CF.Audit.Api.Models.ExportLogModel.FilterExpression">
+            <summary>
+            Gets or sets the filter expression.
+            Current filter expression applied when user performed export.
+            </summary>
+        </member>
+        <member name="T:CF.Audit.Api.Program">
+            <summary>
+            The program.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Program.Main(System.String[])">
+            <summary>
+            Mains the.
+            </summary>
+            <param name="args">The args.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the host builder.
+            </summary>
+            <param name="args">The args.</param>
+            <returns>An IHostBuilder.</returns>
+        </member>
+        <member name="T:CF.Audit.Api.Services.IAuditService">
+            <summary>
+            The Audit service interface.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Services.IAuditService.Create(CF.Audit.Api.Models.ExportLogModel)">
+            <summary>
+            Create Audit Log.
+            </summary>
+            <param name="model">The model.</param>
+            <returns>An ExportLogModel object.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.IAuditService.GetPagedResult(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the paged result.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A PagedResult.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.IAuditService.AddTableAndUser(CF.Domain.Core.Entities.AuditEntity)">
+            <summary>
+            
+            </summary>
+            <param name="entity"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Services.IAuditService.GetTables">
+            <summary>
+            Get all tables
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.IAuditService.GetUsers">
+            <summary>
+            Get all users
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CF.Audit.Api.Services.AuditService">
+            <summary>
+            The AuditService.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.#ctor(CF.Audit.Api.Database.AuditDbContext,Microsoft.Extensions.Logging.ILogger{CF.Audit.Api.Controllers.AuditController},Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Services.AuditService"/> class.
+            </summary>
+            <param name="context">The audit database context.</param>
+            <param name="logger">The audit controller logger.</param>
+            <param name="httpContext"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.GetPagedResult(CF.Shared.Models.QueryStringParams)">
+            <summary>
+            Gets the paged result.
+            </summary>
+            <param name="queryStringParams">The query string params.</param>
+            <returns>A PagedResult.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.Create(CF.Audit.Api.Models.ExportLogModel)">
+            <summary>
+            Creates the entity.
+            </summary>
+            <param name="model">The model of the entity.</param>
+            <returns>An ExportLogModel object.</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.AddTableAndUser(CF.Domain.Core.Entities.AuditEntity)">
+            <summary>
+            AddTableAndUser
+            </summary>
+            <param name="entity"></param>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.GetTables">
+            <summary>
+            Get all tables.
+            </summary>
+            <returns>List of tables Model</returns>
+        </member>
+        <member name="M:CF.Audit.Api.Services.AuditService.GetUsers">
+            <summary>
+            Get all users.
+            </summary>
+            <returns>List of users Model</returns>
+        </member>
+        <member name="T:CF.Audit.Api.Startup">
+            <summary>
+            The startup.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Audit.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.Audit.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.ConfigureSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the swagger.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.Audit.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.Audit.Api.Startup},CF.Audit.Api.Database.AuditDbContext)">
+            <summary>
+            Configures the.
+            </summary>
+            <param name="app">The app.</param>
+            <param name="env">The env.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger">The logger</param>
+            <param name="context">The database context</param>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,5 @@
+export const translationConstants = {
+  COMPONENT_NAME: "TRANSLATION",
+  ALL_TRANSLATION: "ALL_TRANSLATION",
+  ALL_SCREENS: "ALL_SCREENS",
+};

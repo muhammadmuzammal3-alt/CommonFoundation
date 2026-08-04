@@ -1,0 +1,4 @@
+export const peripheralsTypesConstants = {
+  COMPONENT_NAME: "PERIPHERALS_TYPES",
+  PERIPHERALS_TYPES_META_DATA: "PERIPHERALS_TYPES_META_DATA",
+};

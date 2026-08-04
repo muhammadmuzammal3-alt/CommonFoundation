@@ -1,0 +1,286 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CF.Monitoring.Api</name>
+    </assembly>
+    <members>
+        <member name="T:CF.Monitoring.Api.Controllers.api.v1.StatusController">
+            <summary>
+            The status controller.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Controllers.api.v1.StatusController.#ctor(CF.Monitoring.Api.Runner.MonitorRunner)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Monitoring.Api.Controllers.api.v1.StatusController"/> class.
+            </summary>
+            <param name="runner">The runner.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Controllers.api.v1.StatusController.Get">
+            <summary>
+            Gets the status.
+            </summary>
+            <returns>An IActionResult.</returns>
+        </member>
+        <member name="T:CF.Monitoring.Api.Database.MonitoringDbContext">
+            <summary>
+            Database context for Monitoring and related entities (if any)
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Database.MonitoringDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{CF.Monitoring.Api.Database.MonitoringDbContext})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Monitoring.Api.Database.MonitoringDbContext"/> class.
+            </summary>
+            <param name="options">DB Context options/configs</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Database.MonitoringDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Lifecycle method triggers when the model is being created
+            </summary>
+            <param name="modelBuilder">The model builder.</param>
+        </member>
+        <member name="T:CF.Monitoring.Api.Entities.MonitoredStatus">
+            <summary>
+            Keep the current status of a service (microservice, sqlserver, rabbit)
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.Url">
+            <summary>
+            The unique Url of monitoring server (for microservices) or unique name (for sqlservers, rabbitmq)
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.Info">
+            <summary>
+            Gets or sets the info.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.LastUpdated">
+            <summary>
+            Gets or sets the last update.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.FailureCount">
+            <summary>
+            Gets or sets the failure count.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.EmailSentOn">
+            <summary>
+            Gets or sets the last email sent.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Entities.MonitoredStatus.Result">
+            <summary>
+            Gets or sets the monitoring result.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Entities.MonitoredStatus.SetStatusHealthy(CF.Monitoring.Api.Models.MonitoringResult)">
+            <summary>
+            Sets the status healthy.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Entities.MonitoredStatus.SetStatusUnhealthy(CF.Monitoring.Api.Models.MonitoringResult)">
+            <summary>
+            Sets the status unhealthy.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Entities.MonitoredStatus.IsCritical(System.Int32,System.Int32)">
+            <summary>
+            Is status critical.
+            </summary>
+            <param name="consectiveFailureCount">The consective failure count.</param>
+            <param name="waitingTime">The waiting time.</param>
+            <returns>A bool.</returns>
+        </member>
+        <member name="M:CF.Monitoring.Api.Entities.MonitoredStatus.EmailSentSuccessfully">
+            <summary>
+            Email sent successfully.
+            </summary>
+        </member>
+        <member name="T:CF.Monitoring.Api.Models.MonitoringEntry">
+            <summary>
+            The monitoring entry.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Data">
+            <summary>
+            Gets or sets the data.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Duration">
+            <summary>
+            Gets or sets the duration.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Description">
+            <summary>
+            Gets or sets the description.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Exception">
+            <summary>
+            Gets or sets the exception.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Status">
+            <summary>
+            Gets or sets the status.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringEntry.Tags">
+            <summary>
+            Gets or sets the tags.
+            </summary>
+        </member>
+        <member name="T:CF.Monitoring.Api.Models.MonitoringResult">
+            <summary>
+            the result that /healthCheck call returns
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringResult.Status">
+            <summary>
+            Gets or sets the status.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringResult.TotalDuration">
+            <summary>
+            Gets or sets the total duration.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Models.MonitoringResult.Entries">
+            <summary>
+            Gets or sets the entries.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Models.MonitoringResult.IsHealthy">
+            <summary>
+            Are the service healthy.
+            </summary>
+            <returns>A bool.</returns>
+        </member>
+        <member name="T:CF.Monitoring.Api.Program">
+            <summary>
+            The program.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Program.Main(System.String[])">
+            <summary>
+            Mains the.
+            </summary>
+            <param name="args">The args.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Program.CreateHostBuilder(System.String[])">
+            <summary>
+            Creates the host builder.
+            </summary>
+            <param name="args">The args.</param>
+            <returns>An IHostBuilder.</returns>
+        </member>
+        <member name="T:CF.Monitoring.Api.Runner.MonitorRunner">
+            <summary>
+            The monitor runner.
+            </summary>
+        </member>
+        <member name="P:CF.Monitoring.Api.Runner.MonitorRunner.ServicesStatus">
+            <summary>
+            Keep the current status (Healthy, Degraded, Unhealthy) for every microservice and DB.
+            This values are ONLY used by the Gateway's CustomLoadBalancer for the Service Discovery!!!
+            For dashboard use Db to get analytical values.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.#ctor(Microsoft.Extensions.Options.IOptions{CF.Monitoring.Api.Models.MonitoringOptions},System.Net.Http.HttpClient,CF.EventBus.RabbitMQ.Sender.IEventSender,Microsoft.AspNetCore.Http.IHttpContextAccessor,Microsoft.Extensions.Logging.ILogger{CF.Monitoring.Api.Runner.MonitorRunner})">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Monitoring.Api.Runner.MonitorRunner"/> class.
+            </summary>
+            <param name="options">The options.</param>
+            <param name="httpClient">The http client.</param>
+            <param name="sender">The sender.</param>
+            <param name="httpContext">The http context.</param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.GetListOfServers(System.Net.Http.HttpClient,System.String,System.Int32)">
+            <summary>
+            Gets the list of servers.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.StartMonitoring">
+            <summary>
+            Starts the monitoring.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.Initialize">
+            <summary>
+            Initializes the servers status.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.InitializeList(System.Collections.Generic.List{System.String})">
+            <summary>
+            Initializes the list.
+            </summary>
+            <param name="servers">The servers.</param>
+            <returns>A Task.</returns>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.DoRun">
+            <summary>
+            Runner function.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Runner.MonitorRunner.SendStatusChangeEmail(CF.Monitoring.Api.Entities.MonitoredStatus)">
+            <summary>
+            Sends the status change email async.
+            </summary>
+            <returns>A Task.</returns>
+        </member>
+        <member name="T:CF.Monitoring.Api.Startup">
+            <summary>
+            The startup.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CF.Monitoring.Api.Startup"/> class.
+            </summary>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="P:CF.Monitoring.Api.Startup.Configuration">
+            <summary>
+            Gets the configuration.
+            </summary>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the services.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.ConfigureHealthChecks(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the health checks.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.ConfigureEventBus(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the event bus.
+            </summary>
+            <param name="services">The services.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.ConfigureSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Configures the swagger.
+            </summary>
+            <param name="services">The services collection.</param>
+        </member>
+        <member name="M:CF.Monitoring.Api.Startup.Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{CF.Monitoring.Api.Startup},CF.Monitoring.Api.Runner.MonitorRunner,CF.Monitoring.Api.Database.MonitoringDbContext)">
+            <summary>
+            Configures the.
+            </summary>
+            <param name="app">The app.</param>
+            <param name="env">The env.</param>
+            <param name="loggerFactory">The logger factory.</param>
+            <param name="logger"></param>
+            <param name="monitorRunner">The services monitor runner.</param>
+            <param name="context">The database context.</param>
+        </member>
+    </members>
+</doc>

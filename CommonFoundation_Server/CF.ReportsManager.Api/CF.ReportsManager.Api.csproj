@@ -1,0 +1,97 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net5.0</TargetFramework>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<DocumentationFile>.\CF.ReportsManager.Api.xml</DocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Logs\**" />
+	  <Content Remove="Logs\**" />
+	  <EmbeddedResource Remove="Logs\**" />
+	  <None Remove="Logs\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="PredefinedReport\DailyCardPaymentTransaction.repx" />
+	  <None Remove="PredefinedReport\DailyCardPaymentTransactions.vsrepx" />
+	  <None Remove="PredefinedReport\DailyDispensedPiecesPerDenomination.repx" />
+	  <None Remove="PredefinedReport\DailyRequestTransactionReport.repx" />
+	  <None Remove="PredefinedReport\DailyTransactionsReport.repx" />
+	  <None Remove="PredefinedReport\DailyTransactionsReport.vsrepx" />
+	  <None Remove="PredefinedReport\XtraReport2.vsrepx" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="PredefinedReport\DailyCardPaymentTransaction.repx" />
+	  <EmbeddedResource Include="PredefinedReport\DailyRequestTransactionReport.repx" />
+	  <EmbeddedResource Include="PredefinedReport\DailyDispensedPiecesPerDenomination.repx" />
+	  <EmbeddedResource Include="PredefinedReport\DailyTransactionsReport.repx" />
+	  <EmbeddedResource Include="PredefinedReport\DailyTransactionsReport.vsrepx" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AspNetCore.HealthChecks.Rabbitmq" Version="5.0.1" />
+		<PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="5.0.1" />
+		<PackageReference Include="AspNetCore.HealthChecks.Uris" Version="5.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="5.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="5.0.1" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.10.9" />
+		<PackageReference Include="Serilog" Version="2.10.0" />
+		<PackageReference Include="Serilog.Extensions.Logging.File" Version="2.0.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
+		<PackageReference Include="DevExpress.AspNetCore.Reporting" Version="21.2.6" />
+		<PackageReference Include="EntityFrameworkCore.DataEncryption" Version="2.0.0" />
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="5.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\CF.AssetsManager\CF.AssetsManager.csproj" />
+		<ProjectReference Include="..\CF.EventBus.RabbitMQ\CF.EventBus.RabbitMQ.csproj" />
+		<ProjectReference Include="..\CF.HealthChecks\CF.HealthChecks.csproj" />
+		<ProjectReference Include="..\CF.Shared.Models\CF.Shared.Models.csproj" />
+		<ProjectReference Include="..\CF.Shared.Mvc\CF.Shared.Mvc.csproj" />
+		<ProjectReference Include="..\CF.Shared.Services\CF.Shared.Services.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="PredefinedReport\DailyCardPaymentTransaction.cs">
+	    <DependentUpon>DailyCardPaymentTransaction.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyCardPaymentTransaction.Designer.cs">
+	    <DependentUpon>DailyCardPaymentTransaction.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyCardPaymentTransactions.cs">
+	    <DependentUpon>DailyCardPaymentTransactions.vsrepx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyCardPaymentTransactions.Designer.cs">
+	    <DependentUpon>DailyCardPaymentTransactions.vsrepx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyDispensedPiecesPerDenomination.cs">
+	    <DependentUpon>DailyDispensedPiecesPerDenomination.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyDispensedPiecesPerDenomination.Designer.cs">
+	    <DependentUpon>DailyDispensedPiecesPerDenomination.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyRequestTransactionReport.cs">
+	    <DependentUpon>DailyRequestTransactionReport.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyRequestTransactionReport.Designer.cs">
+	    <DependentUpon>DailyRequestTransactionReport.repx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyTransactionsReport.cs">
+	    <DependentUpon>DailyTransactionsReport.vsrepx</DependentUpon>
+	  </Compile>
+	  <Compile Update="PredefinedReport\DailyTransactionsReport.Designer.cs">
+	    <DependentUpon>DailyTransactionsReport.vsrepx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+</Project>
